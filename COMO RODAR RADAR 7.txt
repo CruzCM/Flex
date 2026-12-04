@@ -1,0 +1,19 @@
+Criei o RADAR_TODOS_V7.ipynb (RADAR32/RADAR_TODOS_V7.ipynb) para a execução integral oficial, com publicação habilitada.
+
+A evidência corporativa mostrou que o gateway observado é JavaGateway, enquanto a extração atual exige ClientServer para coordenar ondas em threads. O V7 usa uma onda por vez, executada no thread do driver; cada onda continua sendo distribuída pelo Spark. Mantive o limite de até 32 predicados JDBC por onda. Isso não é um limite global de conexões Db2 nem uma comprovação de capacidade para o volume integral. O novo caminho está em radar_v5_spark.py (RADAR32/src/utils/radar_v5_spark.py:199).
+
+O notebook remove as sondas e o encerramento genérico de sessões dos notebooks anteriores. Para evitar que uma falha apague temporários enquanto a aplicação ainda possa estar ativa, ele preserva radar-work em caso de erro. A opção para evitar limpeza automática de outras sessões foi adicionada a gerenciador_local_v2.py (RADAR32/src/utils/gerenciador_local_v2.py:306). Também incluí mensagens de erro sanitizadas em radar_v5_controle.py (RADAR32/src/utils/radar_v5_controle.py:12). As regras financeiras e as demais células de processamento foram mantidas; removi do V7 os caminhos de comparação histórica.
+
+Antes do Run All: confirme no YARN que as aplicações Radar anteriores terminaram e que não há outra rodada ativa. Depois, mude CONFIRMA_EXCLUSIVIDADE de False para True na célula de conexão. O notebook interrompe a execução enquanto essa confirmação não for feita.
+
+Validei localmente a sintaxe das 51 células, a sincronização do código remoto e as proteções do modo oficial. Uma simulação da nova orquestração passou. A suíte existente teve 63 testes aprovados e 6 falhas preexistentes, ligadas a referências posicionais antigas de células do V5 e hashes esperados desatualizados. Não executei Spark, Db2 nem operações corporativas.
+
+O V7 ainda não foi executado no cluster. Seus resultados não homologam as regras financeiras de forma independente. Se uma etapa falhar, aguarde a confirmação de estado terminal no YARN antes de reiniciar ou limpar temporários.
+
+Sim. O V7 atualizado está preparado para Run All em Modelagem, com publicação oficial após as validações. Removi a exigência de editar CONFIRMA_EXCLUSIVIDADE.
+
+1. Extraia o pacote V7 integral (RADAR32/RADAR_V7_INTEGRAL.zip) na sua área habitual de Modelagem, mantendo o notebook ao lado da pasta src/.
+2. Confirme no YARN que a aplicação Radar anterior terminou e que radar-work está liberada.
+3. Abra RADAR_TODOS_V7.ipynb em um kernel próprio e clique em Run All. O notebook cria a sessão Spark e usa a data da rodada.
+
+Verifiquei os nove arquivos do pacote e simulei a inicialização localmente. A primeira execução integral no cluster continua pendente. Ao terminar, salve o notebook com as saídas: o registro [RADAR_V7_RESULTADO] contém a data, a aplicação e o resultado da publicação.
