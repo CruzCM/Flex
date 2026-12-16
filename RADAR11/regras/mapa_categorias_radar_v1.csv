@@ -1,0 +1,71 @@
+﻿CD_CTGR_TRAN_OGNL;CD_NTZ_CTB_TRAN;TX_CATEGORIA;CD_CLASS_RADAR;TX_CLASS_RADAR;IN_PARTICIPA_CALCULO;IN_PARTICIPA_ORCAMENTO
+0;;Sem categoria;0;Outras Entradas;S;S
+1;C;Salário;1;Renda;S;S
+2;C;Vale Alimentação;1;Renda;S;S
+3;C;Restituição de IR;2;Estorno;S;S
+4;C;Bonificação;1;Renda;S;S
+5;C;Outros Rendimentos;1;Renda;S;S
+6;D;Água;6;Essenciais;S;S
+7;D;Eletricidade e Gás;6;Essenciais;S;S
+9;D;Compra de Imóvel;9;Obrigações;S;S
+10;D;Aluguel e Condomínio;6;Essenciais;S;S
+11;D;Móveis e Utensílios;7;Não Essenciais;S;S
+12;D;Serviços e Manutenção;6;Essenciais;S;S
+13;D;Empregados;7;Não Essenciais;S;S
+14;D;Animais e Pets;7;Não Essenciais;S;S
+15;D;Educação Superior;7;Não Essenciais;S;S
+16;D;Colégio;6;Essenciais;S;S
+17;D;Idiomas;7;Não Essenciais;S;S
+18;D;Publicações e Papelaria;7;Não Essenciais;S;S
+20;D;Outros Gastos, Educação;7;Não Essenciais;S;S
+21;D;Viagens e Lazer;7;Não Essenciais;S;S
+22;D;Esportes e Academia;7;Não Essenciais;S;S
+25;D;Cultura e Entretenimento;7;Não Essenciais;S;S
+27;D;Plano de Saúde;6;Essenciais;S;S
+28;D;Serviços de Saúde;6;Essenciais;S;S
+29;D;Dentista;6;Essenciais;S;S
+30;D;Farmácias e Drogarias;6;Essenciais;S;S
+32;D;Feira e Supermercado;6;Essenciais;S;S
+35;D;Bar, Rest. e Padaria;7;Não Essenciais;S;S
+36;D;Compra de Veículo;9;Obrigações;S;S
+37;D;Combustível;6;Essenciais;S;S
+38;D;Estacionamento e Pedágio;7;Não Essenciais;S;S
+39;D;Seguro de Veículo;7;Não Essenciais;S;S
+40;D;Serviços e Manutenção;7;Não Essenciais;S;S
+41;D;Transporte Urbano e Apps;6;Essenciais;S;S
+42;D;Vestuário e Acessórios;7;Não Essenciais;S;S
+43;D;Cuidado Pessoal e Beleza;7;Não Essenciais;S;S
+44;D;Compras Diversas;5;Indeterminado;S;S
+45;D;Pensão Alimentícia;6;Essenciais;S;S
+46;D;Seguros e Previdência;5;Indeterminado;S;S
+47;D;Doação;7;Não Essenciais;S;S
+48;D;Gasto com Familiares;7;Não Essenciais;S;S
+49;D;Presentes;7;Não Essenciais;S;S
+51;D;Telefonia e Internet;6;Essenciais;S;S
+53;D;Assinatura TV e Streaming;7;Não Essenciais;S;S
+54;D;IPTU;6;Essenciais;S;S
+55;D;IPVA e Gastos Detran;6;Essenciais;S;S
+56;D;Imposto de Renda;6;Essenciais;S;S
+57;D;ISS(Imposto sobre Serviços);6;Essenciais;S;S
+58;D;GPS(Guia de Previdência Social);8;Futuro;S;S
+59;D;Serviços Financeiros;9;Obrigações;S;S
+60;D;Serviços Diversos;7;Não Essenciais;S;S
+61;D;Jogos e Loterias;7;Não Essenciais;S;S
+83;;Sem Categoria;0;Outras Entradas;S;S
+111;D;Cartão de Crédito;9;Obrigações;N;N
+279;D;Gastos Diversos;5;Indeterminado;S;S
+300;C;Receitas Agro;1;Renda;N;N
+310;D;Criações;5;Indeterminado;N;N
+330;D;Cultivos;5;Indeterminado;N;N
+350;D;Insumos;5;Indeterminado;N;N
+370;D;Apoio Produtivo;5;Indeterminado;N;N
+3787;D;IOF;9;Obrigações;S;S
+3788;D;Encargos e Tarifas;9;Obrigações;S;S
+3790;D;Seguro Residencial;7;Não Essenciais;S;S
+4417;D;Empréstimos e Prestações;9;Obrigações;S;S
+39434;D;Cheque;5;Indeterminado;S;S
+39435;D;Saque;5;Indeterminado;S;S
+39436;D;Transferência;5;Indeterminado;S;S
+39437;D;Boletos Diversos;5;Indeterminado;S;S
+448977;D;Aplicação;8;Futuro;S;N
+448978;C;Resgate de Investimentos;3;Resgate;S;N

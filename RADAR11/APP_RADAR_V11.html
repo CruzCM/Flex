@@ -1,0 +1,754 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radar V11 · Regras e evidências</title><style>
+:root{--ink:#172b3b;--muted:#586b7b;--blue:#155c91;--deep:#103b5a;--line:#dce4ea;--bg:#f5f7fa;--green:#246648;--red:#a13c3c;--sync:#1767a6;--agro:#277946;--income:#7045a1;--profile:#925312;--cycle:#137b79;--period:#a13c61;--params:#53657a}*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg)}button,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #3d92c7;outline-offset:2px}button:disabled{opacity:.35;cursor:default}button[hidden], [hidden]{display:none!important}button{border:0;background:none}code{font-family:Consolas,'Liberation Mono',monospace;overflow-wrap:anywhere;font-size:.9em}#app{height:100dvh;max-width:1600px;margin:auto;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:20px 32px 12px;gap:15px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:11px;letter-spacing:.12em;font-weight:800;color:var(--blue);text-transform:uppercase;margin-bottom:2px}h1{font-size:25px;letter-spacing:-.035em;line-height:1.1;margin:0}.top-right{font-size:12px;color:var(--muted);white-space:nowrap}.macro{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 6px}.phase{font-size:11px;font-weight:750;color:var(--muted);padding:4px 9px 6px;border-bottom:1px solid #cbd8e2;white-space:nowrap}.p1{grid-column:span 3}.p2{grid-column:span 1}.p3{grid-column:span 2}.stage{padding:9px 8px;min-height:55px;text-align:left;border-bottom:3px solid transparent;display:flex;align-items:center;gap:8px;color:var(--muted);line-height:1.2}.stage b{font-size:13px;font-weight:700}.num{font-size:12px;font-weight:800;color:var(--blue)}.stage[aria-pressed=true]{border-bottom-color:var(--blue);background:#e9f1f7;color:var(--deep);border-radius:5px 5px 0 0}.stage:hover{background:#eaf1f6}.workspace{min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.sidebar{background:#fbfcfd;border-right:1px solid var(--line);padding:20px 13px;min-height:0}.side-caption{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:0 9px}.rule-list{display:grid;gap:4px;margin-top:10px}.rule{display:flex;align-items:center;gap:8px;text-align:left;padding:11px 9px;border-left:3px solid transparent;border-radius:3px;font-size:13px;line-height:1.3;font-weight:600;color:var(--muted)}.rule[aria-pressed=true]{border-color:var(--blue);color:var(--deep);background:#eaf3fa;font-weight:750}.rule:hover{background:#f0f5f8}.round-dot{width:7px;height:7px;border-radius:50%;flex:none;background:var(--round,var(--blue))}.main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-height:0;padding:18px 26px 12px}.main-top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:11px}.context{font-size:13px;font-weight:650;color:var(--muted);line-height:1.35}.tabs{display:flex;gap:3px;flex:none}.tab{font-size:12px;padding:6px 9px;border-radius:5px;color:var(--muted);font-weight:650}.tab[aria-pressed=true]{color:var(--deep);background:#eaf2f8}.viewport{min-height:0;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:center}.page{width:100%;max-width:1050px;margin:0 auto;display:flex;flex-direction:column;gap:15px;padding:12px 0}.rule-kicker{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--blue)}h2.headline{font-size:clamp(23px,2.5vw,37px);letter-spacing:-.035em;line-height:1.15;margin:0;max-width:960px;color:var(--deep)}p{margin:0;line-height:1.45}.lead{font-size:16px;max-width:920px;color:#30495b}.annotation{font-size:13px;color:var(--muted);max-width:950px}.warning-line{border-left:3px solid #b48332;padding:6px 10px;color:#785519;background:#fffbf2;font-size:13px}.timeline{display:grid;grid-template-columns:1fr 2.5fr 1fr;gap:3px;align-items:stretch;margin:3px 0}.time{padding:12px 9px 9px;border-top:4px solid #bac8d4;text-align:center;min-width:0}.time b{display:block;font-size:18px;letter-spacing:-.02em}.time span{display:block;font-size:12px;color:var(--muted);margin-top:4px}.active-time{border-color:var(--blue);background:#eaf3fa;color:var(--deep)}.muted{background:#f4f6f8}.timeline.cycle{grid-template-columns:2fr 1fr}.formula{padding:9px 0 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.formula span,.equations span{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.formula b,.formula code{display:block;font-size:clamp(17px,2.25vw,28px);font-weight:700;color:var(--deep)}.inline-values{display:flex;gap:16px;align-items:center;font-size:23px;color:var(--blue);padding:12px 0;border-block:1px solid var(--line)}.inline-values code{font-weight:750}.inline-values span{font-size:18px;color:var(--muted)}.outcomes{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line)}.outcomes>div{padding:14px 15px 14px 0;display:grid;gap:6px;align-content:start}.outcomes>div+div{border-left:1px solid var(--line);padding-left:18px}.outcomes span{font-size:12px;font-weight:750;color:var(--muted)}.outcomes b{font-size:18px;line-height:1.2;color:var(--deep)}.outcomes small{color:var(--muted);font-size:12px}.outcomes .yes{color:var(--green)}.outcomes .no{color:var(--red)}.criteria{display:grid;border-top:1px solid var(--line)}.criteria>div{display:grid;grid-template-columns:minmax(135px,1fr) minmax(0,1.7fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:center;font-size:13px}.criteria>div>span{color:var(--muted)}.criteria code{font-size:13px;color:var(--deep);font-weight:650}.transfer{display:flex;align-items:center;justify-content:center;gap:26px;font-size:19px;font-weight:750;color:var(--deep);padding:9px 0}.transfer b{font-size:34px;line-height:1;color:var(--blue)}.process{display:flex;align-items:center;gap:15px;justify-content:space-between;padding:12px 0;color:var(--deep);font-size:15px}.process span{color:var(--blue);font-size:22px}.equations{display:grid;grid-template-columns:1fr 1fr;gap:14px}.equations b{font-size:clamp(16px,1.9vw,23px);color:var(--deep)}.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.scale>div{display:flex;flex-direction:column;gap:5px;padding:0 3px}.scale i{display:block;height:9px;border-radius:2px;background:#347a57}.scale>div:nth-child(2) i{background:#84b398}.scale>div:nth-child(3) i{background:#a9b5c1}.scale>div:nth-child(4) i{background:#ca9675}.scale>div:nth-child(5) i{background:#a13c3c}.scale b{font-size:12px;line-height:1.25}.scale small{font-size:11px;line-height:1.3;color:var(--muted)}.signals{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:9px;font-size:14px;font-weight:700;color:var(--deep)}.engine{text-align:center;font-size:13px;color:var(--blue);font-weight:750}.themes{list-style:decimal;margin:0;padding:0 0 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;font-size:14px;font-weight:650}.themes li::marker{color:var(--blue);font-weight:800}.page-controls{display:flex;justify-content:flex-end;align-items:center;gap:9px;min-height:0;font-size:12px;color:var(--muted)}.page-controls button{padding:5px 9px;border:1px solid var(--line);border-radius:5px}.page-controls:empty{display:none}.footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}.schema-button{display:flex;align-items:center;gap:10px;text-align:left;padding:4px 0;color:var(--deep)}.schema-button strong{font-size:13px}.schema-button small{font-size:12px;color:var(--muted)}.meter{width:64px;height:5px;border-radius:3px;background:#dce4ea;overflow:hidden}.meter span{display:block;background:var(--blue);height:100%}.schema-new{font-size:11px;color:var(--blue);overflow-wrap:anywhere}.stepper{display:flex;align-items:center;gap:12px}.stepper button{border:1px solid var(--line);border-radius:6px;padding:7px 11px;font-size:12px;font-weight:700;background:#fff}.stepper #next{background:var(--deep);color:#fff;border-color:var(--deep)}#position{font-size:12px;color:var(--muted);white-space:nowrap}.tech-title{font-size:21px;margin:0;color:var(--deep);letter-spacing:-.02em}.tech-source{font-size:12px;color:var(--muted)}.tech-row{display:grid;grid-template-columns:145px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding:6px 0;font-size:13px;line-height:1.35}.tech-row .key{color:var(--muted);font-weight:650}.tech-row code{font-weight:650;color:var(--deep)}.tech-note{font-size:13px;padding:8px 10px;background:#f4f7fa;border-left:3px solid #9caebb}.tech-note p{margin-top:3px}.field-row{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,1.4fr);gap:12px;padding:6px 0 6px 10px;border-bottom:1px solid var(--line);border-left:3px solid var(--round,#a6b6c4);font-size:12px;line-height:1.35}.field-row code{font-weight:750;color:var(--deep)}.field-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.field-row.is-new{background:#eff6fb}.field-new{font-weight:800;color:var(--blue)}.schema-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}.schema-meta button{font-size:12px;color:var(--blue);font-weight:700;border:1px solid var(--line);padding:5px 8px;border-radius:5px}.data-page{gap:5px}.data-page .tech-title{margin-bottom:4px}.mobile-nav{display:none}.overflow-page{overflow:auto;justify-content:flex-start}.overflow-page .page{margin:0 auto}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-height:780px) and (min-width:761px){#app{padding:13px 25px 10px;gap:10px}.main{padding:13px 22px 9px}.page{gap:12px;padding:8px 0}.data-page{gap:4px}.sidebar{padding-top:15px}.stage{min-height:48px}.top h1{font-size:23px}.lead{font-size:15px}h2.headline{font-size:clamp(23px,2.3vw,32px)}}
+@media(max-width:1100px) and (min-width:761px){#app{padding-inline:18px}.workspace{grid-template-columns:184px minmax(0,1fr)}.phase{font-size:10px;white-space:normal}.stage b{font-size:11px}.stage{padding-inline:5px;gap:4px}.main{padding-inline:18px}.rule{font-size:12px}.schema-new{display:none}}
+@media(max-width:760px){#app{padding:10px;gap:8px;grid-template-rows:auto auto minmax(0,1fr) auto}.top h1{font-size:21px}.brand{font-size:9px}.top-right{display:none}.macro{display:none}.mobile-nav{display:grid;grid-template-columns:1fr 1fr;gap:7px}.mobile-nav label{font-size:10px;font-weight:750;color:var(--muted)}.mobile-nav select{display:block;width:100%;min-width:0;margin-top:3px;padding:7px 4px;background:#fff;border:1px solid var(--line);border-radius:5px;font-size:12px}.workspace{display:block}.sidebar{display:none}.main{height:100%;padding:10px 12px 7px}.main-top{padding-bottom:8px;flex-wrap:wrap;gap:5px}.context{font-size:11px;flex-basis:100%}.tab{font-size:11px;padding:4px 8px}.page{gap:11px;padding:8px 0}h2.headline{font-size:23px}.lead{font-size:14px}.annotation,.warning-line{font-size:12px}.time{padding:8px 3px}.time b{font-size:13px}.time span{font-size:10px}.outcomes>div{padding:9px 7px 9px 0}.outcomes>div+div{padding-left:9px}.outcomes b{font-size:14px}.outcomes small{font-size:11px}.criteria>div{grid-template-columns:1fr;gap:3px;padding:5px 0;font-size:12px}.criteria code{font-size:12px}.process{gap:4px;font-size:12px}.process span{font-size:16px}.scale{grid-template-columns:1fr;gap:5px}.scale>div{display:grid;grid-template-columns:8px 1fr 1fr;gap:7px;align-items:center}.scale i{height:18px}.scale b,.scale small{font-size:11px}.equations{gap:6px}.equations b{font-size:15px}.signals{font-size:11px}.themes{font-size:12px;gap:5px 12px}.footer{grid-template-columns:1fr;gap:5px}.schema-button{justify-content:space-between;gap:5px;font-size:11px;padding:2px 0}.schema-button strong{font-size:12px}.schema-button small{font-size:10px}.schema-new{display:none}.meter{width:38px}.stepper{justify-content:space-between;gap:5px}.stepper button{font-size:11px;padding:6px 9px}.tech-title{font-size:18px}.tech-row{grid-template-columns:1fr;gap:2px;padding:4px 0;font-size:12px}.field-row{grid-template-columns:1fr;gap:4px;font-size:12px}.data-page{gap:4px}.schema-meta{flex-wrap:wrap}.schema-meta button{font-size:11px}.tech-note{font-size:12px}}
+@media print{#app{height:auto;display:block}.macro,.sidebar,.footer,.tabs,.mobile-nav,.page-controls{display:none!important}.workspace{display:block;border:none}.main{display:block}.viewport{overflow:visible}.page{max-width:none}}
+
+/* V9: a tabela acompanha a regra, sem disputar o foco central. */
+.workspace{grid-template-columns:220px minmax(0,1fr) minmax(250px,23%);position:relative}
+.workspace.schema-collapsed{grid-template-columns:220px minmax(0,1fr)}
+.schema-panel{background:#fbfcfd;border-left:1px solid var(--line);padding:17px 13px 12px;min-height:0;min-width:0;display:flex;flex-direction:column;position:relative;gap:9px}
+.schema-header{display:flex;align-items:flex-start;justify-content:space-between;gap:5px}.schema-header h2{font-size:15px;color:var(--deep);margin:0 0 3px;letter-spacing:-.015em}.schema-count{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.schema-close{font-size:16px;color:var(--muted);padding:2px 5px;border-radius:4px;line-height:1.3}.schema-close:hover,.schema-scope:hover{background:#eaf2f8}.schema-progress{height:3px;border-radius:3px;background:#e0e7ed;overflow:hidden;flex:none}.schema-progress span{display:block;height:100%;background:var(--blue)}
+.schema-toolbar{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:10px;color:var(--muted);flex:none}.schema-toolbar button{font-size:11px;color:var(--blue);font-weight:650;padding:3px 0;white-space:nowrap}.schema-toolbar button:hover{text-decoration:underline}
+.schema-list{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}.schema-item{width:100%;flex:none;text-align:left;border-bottom:1px solid var(--line);padding:7px 4px;display:grid;grid-template-columns:3px minmax(0,1fr);gap:8px;align-items:stretch;min-width:0}.schema-item:hover{background:#eef3f7}.schema-item.is-new{background:#eaf3fa}.schema-item.future{opacity:.58}.schema-stripe{background:var(--round,#a6b6c4);border-radius:2px}.schema-item code{display:block;font-size:11px;line-height:1.3;font-weight:700;color:var(--deep);overflow-wrap:anywhere}.schema-item .desc{display:block;font-size:10.5px;line-height:1.25;color:var(--muted);margin-top:3px}.new-label{font-size:9px;color:var(--blue);font-weight:750;margin-left:5px;white-space:nowrap}.schema-pager{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;color:var(--muted);flex:none}.schema-pager button{border:1px solid var(--line);padding:3px 9px;border-radius:4px;font-weight:750;color:var(--deep)}.schema-hint{font-size:10px;color:var(--muted);line-height:1.25;flex:none}.field-detail{position:absolute;inset:64px 9px 9px;background:white;border:1px solid var(--line);border-radius:7px;padding:13px;box-shadow:0 6px 18px #18223015;overflow:auto;z-index:2}.field-detail .detail-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.field-detail h3{font-size:13px;color:var(--deep);overflow-wrap:anywhere;margin:0 0 10px}.field-detail p{font-size:12px;line-height:1.5;margin:0 0 12px}.field-detail small{font-size:11px;color:var(--muted)}.field-detail button{color:var(--blue);font-size:11px;font-weight:700;padding:3px 0}.schema-open{justify-self:start;font-size:12px;font-weight:650;color:var(--blue);padding:5px 0}.schema-open span{font-weight:400;color:var(--muted)}.footer .stepper{grid-column:2;justify-self:end}.footer .schema-open{grid-column:1;grid-row:1}.main{padding-inline:22px}.main-top{flex-wrap:wrap;gap:7px}.viewport .headline{font-size:clamp(23px,2.1vw,33px)}.viewport .page{max-width:850px}.equations{min-width:0}.equations>div{min-width:0}.scale b{overflow-wrap:anywhere}.transfer{gap:12px}.signals{flex-wrap:wrap}.process{flex-wrap:wrap}
+@media(max-height:780px) and (min-width:761px){.schema-panel{padding-top:12px;gap:7px}.schema-item{padding-block:5px}.schema-item .desc{margin-top:2px}.main{padding-inline:18px}}
+@media(max-width:1100px) and (min-width:761px){.workspace{grid-template-columns:184px minmax(0,1fr) 240px}.workspace.schema-collapsed{grid-template-columns:184px minmax(0,1fr)}.main{padding-inline:15px}.scale{grid-template-columns:1fr;gap:5px}.scale>div{display:grid;grid-template-columns:8px 1fr 1fr;gap:7px;align-items:center}.scale i{height:16px}}
+@media(max-width:1000px){.workspace,.workspace.schema-collapsed{grid-template-columns:184px minmax(0,1fr)}.schema-panel{position:absolute;right:0;top:0;bottom:0;width:min(310px,100%);z-index:3;box-shadow:-8px 0 22px #18223016}.workspace.schema-collapsed .schema-panel{display:none}}
+@media(max-width:760px){.workspace,.workspace.schema-collapsed{display:block}.main{padding-inline:12px}.footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px}.footer .stepper{grid-column:2;gap:4px}.footer .schema-open{font-size:11px}.footer .schema-open span{display:none}.schema-panel{width:min(100%,340px)}.viewport .headline{font-size:23px}.schema-header h2{font-size:16px}.schema-item code{font-size:12px}.schema-item .desc{font-size:11px}}
+@media print{.schema-panel{display:none!important}.workspace,.workspace.schema-collapsed{display:block}}
+/* V10: tabela sempre visível e cabeçalho simplificado. */
+.footer{display:flex;justify-content:flex-end}.footer .stepper{justify-self:auto}
+@media(min-width:761px) and (max-width:1000px){.macro{display:none}.mobile-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mobile-nav label{font-size:11px;font-weight:700;color:var(--muted)}.mobile-nav select{display:block;width:100%;min-width:0;margin-top:3px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:5px;font-size:12px}.sidebar{display:none}.workspace{grid-template-columns:minmax(0,1fr) minmax(230px,30%)}.schema-panel{position:relative;inset:auto;width:auto;box-shadow:none;z-index:auto}}
+@media(max-width:760px){.workspace{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(140px,35%)}.main{height:auto}.schema-panel{position:relative;inset:auto;width:auto;box-shadow:none;z-index:auto;border-left:0;border-top:1px solid var(--line);padding:8px 10px;gap:4px}.schema-header h2{font-size:13px;margin-bottom:0}.schema-hint{display:none}.schema-item{padding-block:4px}.schema-item code{font-size:11px}.schema-item .desc{font-size:10px;margin-top:1px}.field-detail{inset:5px}.footer .stepper{width:100%}}
+
+/* V11 — uma leitura contínua: negócio, visual e dados técnicos. */
+.viewport{justify-content:flex-start}
+.viewport .integrated-page{gap:13px;padding:17px 0 10px;max-width:900px}
+.rule-heading{display:grid;gap:4px}
+.viewport .headline{font-size:clamp(23px,2.05vw,32px)}
+.integrated-tech{border-top:1px solid var(--line);padding-top:11px;margin-top:1px;min-width:0}
+.integrated-tech-heading{margin:0 0 8px;color:var(--muted);font-size:11px;letter-spacing:.075em;text-transform:uppercase;font-weight:800}
+.integrated-tech-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;align-items:start}
+.integrated-tech-row{min-width:0;font-size:13px;line-height:1.4;color:#30495b;overflow-wrap:anywhere}
+.integrated-tech-row.wide{grid-column:1/-1}
+.integrated-tech-row .key{display:block;font-size:11px;font-weight:650;color:var(--muted);margin-bottom:2px}
+.integrated-tech-row code{font-weight:650;color:var(--deep);font-size:.94em}
+.integrated-tech-row:only-child{grid-column:1/-1}
+.tech-fragment+.tech-fragment{border:0;padding-top:0;margin-top:0}
+.compact-content .integrated-page{gap:8px;padding:9px 0 5px}
+.compact-content .headline{font-size:clamp(22px,1.8vw,28px)}
+.compact-content .lead{font-size:14px;line-height:1.4}
+.compact-content .outcomes>div{padding-block:8px;gap:3px}
+.compact-content .outcomes b{font-size:16px}
+.compact-content .formula,.compact-content .process{padding-block:6px}
+.compact-content .formula b,.compact-content .formula code{font-size:20px}
+.compact-content .integrated-tech{padding-top:7px;margin-top:0}
+.compact-content .integrated-tech-heading{margin-bottom:5px}
+.compact-content .integrated-tech-grid{gap:5px 12px}
+.compact-content .integrated-tech-row{font-size:12px;line-height:1.3}
+.compact-content .integrated-tech-row .key{font-size:10.5px;margin-bottom:1px}
+.compact-content .criteria>div{padding-block:5px}
+.compact-content .warning-line,.compact-content .annotation{font-size:12px;line-height:1.35}
+@media(max-width:760px){.viewport .integrated-page{padding-top:8px;gap:9px}.integrated-tech-grid{grid-template-columns:1fr;gap:6px}.integrated-tech-row{font-size:12px}.compact-content .headline{font-size:21px}.compact-content .integrated-page{gap:7px}.integrated-tech-heading{font-size:10px}}
+
+/* V12 — hierarquia tipográfica equilibrada, apenas na área central. */
+.main{--text-main:#263b4b;--text-secondary:#40576a;--text-heading:#193c55}
+.main .context{font-size:13px;font-weight:550;color:var(--text-secondary)}
+.main .viewport .integrated-page{gap:12px;padding:15px 0 8px}
+.main .rule-heading{gap:5px}
+.main .rule-kicker{font-size:13px;line-height:1.35;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text-secondary)}
+.main .viewport .headline{font-size:19px;line-height:1.28;font-weight:650;letter-spacing:-.018em;color:var(--text-heading)}
+.main .lead{font-size:15px;line-height:1.48;color:var(--text-main);font-weight:400}
+.main .annotation,.main .warning-line{font-size:14px;line-height:1.42;color:var(--text-secondary)}
+.main .warning-line{color:#72501e}
+.main .integrated-tech{padding-top:10px;margin-top:2px}
+.main .integrated-tech-heading{font-size:15px;line-height:1.35;letter-spacing:0;text-transform:none;font-weight:650;color:var(--text-heading);margin-bottom:8px}
+.main .integrated-tech-grid{gap:8px 16px}
+.main .integrated-tech-row{font-size:14px;line-height:1.4;color:var(--text-main)}
+.main .integrated-tech-row .key{font-size:13px;line-height:1.35;font-weight:600;color:var(--text-secondary);margin-bottom:2px}
+.main .integrated-tech-row code{font-size:.96em;font-weight:550;color:var(--text-heading)}
+.main .formula span,.main .equations span,.main .time span,.main .outcomes span,.main .outcomes small,.main .scale small{font-size:13px;line-height:1.35;color:var(--text-secondary)}
+.main .formula b,.main .formula code,.main .equations b,.main .inline-values,.main .inline-values span{font-size:16px;line-height:1.4;font-weight:600;letter-spacing:0;color:var(--text-heading)}
+.main .time b,.main .outcomes b,.main .transfer{font-size:16px;line-height:1.3;font-weight:650;letter-spacing:0;color:var(--text-heading)}
+.main .outcomes .yes{color:var(--green)}.main .outcomes .no{color:var(--red)}
+.main .transfer b{font-size:24px;font-weight:600}
+.main .criteria>div,.main .criteria code,.main .process,.main .signals,.main .engine,.main .themes,.main .scale b{font-size:14px;line-height:1.35}
+.main .criteria>div>span{color:var(--text-secondary)}
+.main .signals,.main .engine,.main .themes{font-weight:600}
+.main .outcomes>div{padding-block:10px;gap:4px}
+.main .time{padding-block:9px 7px}
+/* Compactar espaços antes de sacrificar a leitura. */
+.main .compact-content .integrated-page{gap:7px;padding:8px 0 4px}
+.main .compact-content .integrated-tech{padding-top:6px;margin-top:0}
+.main .compact-content .integrated-tech-heading{margin-bottom:4px}
+.main .compact-content .integrated-tech-grid{gap:5px 12px}
+.main .compact-content .integrated-tech-row{line-height:1.3}
+.main .compact-content .integrated-tech-row .key{margin-bottom:1px}
+.main .compact-content .outcomes>div{padding-block:6px;gap:3px}
+.main .compact-content .time{padding-block:5px}
+.main .compact-content .formula,.main .compact-content .process{padding-block:5px}
+.main .compact-content .criteria>div{padding-block:4px}
+@media(min-width:761px){
+ .main .compact-content .integrated-tech-row .key{display:inline;margin-right:4px}
+ .main .compact-content .integrated-tech-row .key::after{content:":"}
+ .main .compact-content .integrated-tech-row>div{display:inline}
+ .main .compact-content .integrated-tech-grid{gap:4px 12px}
+ .main .compact-content .integrated-page{gap:5px;padding:6px 0 3px}
+ .main .compact-content .integrated-tech-row{font-size:13px;line-height:1.35}
+ .main .compact-content .lead{line-height:1.38}
+ .main .compact-content .outcomes>div{padding-block:4px}
+ .main .compact-content .warning-line{padding-block:4px}
+}
+@media(max-width:760px){
+ .main .viewport .headline{font-size:17px}
+ .main .viewport .integrated-page{gap:9px;padding-top:8px}
+ .main .integrated-tech-grid{gap:6px}
+ .main .compact-content .integrated-page{gap:7px}
+ .main .transfer{font-size:14px}
+ .main .time b{font-size:14px}
+}
+
+.main > .viewport{grid-row:2}
+.main > .page-controls{grid-row:3}
+.macro{padding:8px 8px 0;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 8px #172b3b08;gap:0 6px}
+.phase{padding:5px 10px 8px;border-bottom:1px solid var(--line);color:var(--deep);font-size:11px;letter-spacing:.015em}
+.stage{margin-top:4px;padding:10px;border-radius:6px 6px 0 0}
+.stage[aria-pressed=true]{border-bottom-color:var(--blue);background:#e8f1f8}
+.execution-result-grid{gap:10px}
+.execution-result-grid.single{grid-template-columns:minmax(0,1fr)}
+.execution-result-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.execution-result-note{margin-top:6px;color:var(--muted);font-size:10px;line-height:1.3}
+.execution-result-item{border:1px solid var(--line);background:#f8fafc}
+.execution-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:7px}
+.execution-table-card{min-width:0;border:1px solid var(--line);border-radius:6px;background:#f8fafc;overflow:hidden}
+.execution-table-card.single{grid-column:1/-1}
+.execution-table-card h4{margin:0;padding:6px 8px;background:#eaf1f6;color:var(--deep);font-size:11px}
+.execution-table{width:100%;border-collapse:collapse;font-size:10px;font-variant-numeric:tabular-nums}
+.execution-table th,.execution-table td{padding:4px 7px;border-bottom:1px solid var(--line);text-align:left}
+.execution-table th{color:var(--muted);font-size:9px;font-weight:600;text-transform:uppercase}
+.execution-table td:last-child,.execution-table th:last-child{text-align:right}
+.execution-table tbody tr:last-child td{border-bottom:0}
+.outcomes{gap:10px;border:0}
+.outcomes>div,.outcomes>div+div{border:1px solid var(--line);border-radius:7px;background:#f8fafc;padding:12px}
+@media(max-width:760px){.macro{padding:6px 6px 0}.phase{padding-inline:6px;font-size:9px}.stage{padding:8px 5px}}
+.execution-result{border-top:1px solid var(--line);padding-top:8px;margin-top:1px}
+.execution-result h3{margin:0 0 6px;color:var(--muted);font-size:10px;letter-spacing:.07em;text-transform:uppercase}
+.execution-result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.execution-result-item{min-width:0;padding:7px 9px;background:#f4f7fa;border-radius:5px}
+.execution-result-item b{display:block;color:var(--deep);font-size:20px;line-height:1.1;font-variant-numeric:tabular-nums}
+.execution-result-item span{display:block;margin-top:4px;color:var(--muted);font-size:11px;line-height:1.25}
+.main .integrated-tech{padding-top:5px;margin-top:0}
+.main .integrated-tech-heading{font-size:9px;margin-bottom:4px}
+.main .integrated-tech-grid{gap:3px 12px}
+.main .integrated-tech-row{font-size:11px;line-height:1.25}
+.main .integrated-tech-row .key{font-size:9px;margin-bottom:1px}
+@media(max-width:760px){.execution-result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.execution-result-grid.single{grid-template-columns:minmax(0,1fr)}.execution-result-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.execution-tables{grid-template-columns:minmax(0,1fr)}.execution-result-item{padding:6px 7px}.execution-result-item b{font-size:17px}.execution-result-item span{font-size:10px}.execution-table th,.execution-table td{padding:4px 6px}}
+
+.evidence-v3 h3{font-size:11px;color:var(--deep);letter-spacing:.025em;text-transform:none}
+.evidence-v3 .execution-table{font-size:11px}
+.evidence-v3 .execution-table tbody th{font-size:inherit;text-transform:none;color:inherit;font-weight:650}
+.evidence-v3 .execution-table :is(td,th){vertical-align:top;overflow-wrap:anywhere}
+.evidence-v3 .execution-table tbody tr:last-child th{border-bottom:0}
+.evidence-scroll{overflow-x:auto}
+.wide-evidence .execution-table{min-width:480px}
+.worked-example .execution-table{font-size:11px;font-variant-numeric:tabular-nums}
+.worked-example tbody th{font-size:inherit;text-transform:none;color:inherit;font-weight:650}
+.worked-example tbody tr:last-child th{border-bottom:0}
+.field-profile{margin-top:9px;font-size:11px}
+@media(max-width:760px){.evidence-v3 .execution-table{font-size:10px}}
+</style></head><body><main id="app"><header class="top"><h1>Radar V11 · Regras e evidências</h1></header><nav class="macro" aria-label="Etapas do Radar"><div class="phase p1">1 · Qualificação e contexto</div><div class="phase p2">2 · Seleção e reconciliação</div><div class="phase p3">3 · Inteligência e ação</div></nav><div class="mobile-nav"><label>Etapa<select id="mobile-stage" aria-label="Etapa"></select></label><label>Regra<select id="mobile-rule" aria-label="Regra"></select></label></div><section class="workspace"><aside class="sidebar"><div class="side-caption" id="side-caption">Regras da etapa</div><nav class="rule-list" id="rule-list" aria-label="Regras da etapa"></nav></aside><section class="main"><div class="viewport" id="viewport" aria-live="polite"></div><div class="page-controls" id="page-controls"></div></section><aside class="schema-panel" id="schema-panel" aria-label="Tabela principal">
+<div class="schema-header"><div><h2>Tabela publicada · V3</h2><div class="schema-count" id="field-count"></div></div></div>
+<div class="schema-progress" aria-hidden="true"><span id="meter"></span></div>
+<div class="schema-toolbar"><span>Uma linha por MCI e data de execução</span><button type="button" id="schema-scope" aria-pressed="false">Ver todos</button></div>
+<div class="schema-list" id="schema-list" aria-label="Atributos da tabela"></div>
+<div class="schema-pager" id="schema-pager" hidden></div>
+<div class="schema-hint" id="schema-hint">Selecione um atributo para ver os detalhes.</div>
+<section id="field-detail" class="field-detail" aria-label="Detalhe do atributo" hidden></section>
+</aside></section><footer class="footer"><nav class="stepper" aria-label="Navegação sequencial"><button id="previous" type="button">← Anterior</button><span id="position"></span><button id="next" type="button">Próxima →</button></nav></footer></main>
+<script type="application/json" id="rodada-v3">null</script>
+<script>
+const DATA = {
+  stages: [
+    {"name":"Entrada do MCI","question":"Quem tem dados para análise?","rules":[0,1,2,3]},
+    {"name":"Identificação e contexto","question":"Qual conta e macroperfil usar?","rules":[4,5,6]},
+    {"name":"Período de análise","question":"Qual ciclo fechou e quem participa?","rules":[7,8,9]},
+    {"name":"Seleção de transações","question":"Que movimentos entram no cálculo?","rules":[10,11,12,13,14]},
+    {"name":"Organização e diagnóstico","question":"O que os movimentos mostram?","rules":[15,16,17]},
+    {"name":"Priorização","question":"Qual tema orientar primeiro?","rules":[18,21,19,20]}
+  ],
+  rules: [
+    {"id":"regra-1-0","name":"Sincronização recente","kind":"Elegibilidade","round":"sync","source":"Leitura de transações recentes","title":"A janela de inclusão forma o Público Base.","body":"<p class=\"lead\">A regra oficial começa no dia 1º do mês anterior ao da execução, inclusive, e termina antes da data da execução. Considera a inclusão de transações efetivadas dos produtos 6 ou 9, com MCI preenchido — não a data da compra nem um registro de acesso ao aplicativo.</p>\n      <div class=\"timeline\"><div class=\"time active-time\"><b>1º dia do mês anterior</b><span>Início inclusivo</span></div><div class=\"time muted\"><b>Data de execução</b><span>Limite exclusivo</span></div></div>","tech":[["Fonte","<code>DB2GFP.TRAN_RLZD_INST_PCT</code>"],["Regra da janela","Do dia 1º do mês anterior, inclusive, até antes de <code>DT_EXEA</code>."]],"stage":0},
+    {"id":"regra-1-1","name":"Última inclusão por MCI","kind":"Enriquecimento","round":"sync","source":"Leitura de transações recentes","title":"O Radar guarda a última inclusão de cada MCI.","body":"<p class=\"lead\">Na mesma leitura da janela de sincronização, agrupa os registros por MCI e seleciona a maior data e hora de inclusão.</p><div class=\"formula\"><span>Última inclusão</span><code>MAX(TS_INCL_TRAN)</code></div><p class=\"annotation\">Essa referência permite identificar qual ciclo financeiro já estava fechado.</p>","tech":[["Agrupamento","<code>CD_CLI</code> → <code>CD_CLI_REF</code>"],["Atributo publicado","<code>TS_INCL_TRAN_REF</code>"]],"stage":0},
+    {"id":"regra-1-3","name":"Identificação Agro","kind":"Enriquecimento","round":"agro","source":"Consulta Agro","title":"Identificação Agro","body":"<p class=\"lead\">O Radar cruza o MCI com os nichos Agro consultados. A informação é registrada, mas não é usada como filtro de participação.</p>\n      <div class=\"outcomes neutral\"><div><span>Com correspondência</span><b><code>'false'</code></b></div><div><span>Sem correspondência</span><b><code>'true'</code></b></div></div>","tech":[["Fonte","<code>DB2SMI.SUB_NHMC_CLI</code>"],["Atributo","<code>FLAG_AGRO</code>"]],"stage":0},
+    {"id":"regra-1-2","name":"Identificação de pessoa física","kind":"Elegibilidade","round":"sync","source":"Leitura de transações recentes","title":"Somente clientes pessoa física seguem na análise.","body":"<p class=\"lead\">Basta ao menos um registro elegível na janela com tipo pessoa física. Quem reprova continua na tabela, mas não avança na qualificação.</p>","tech":[["Condição","<code>CD_TIP_PSS = 1</code>"],["Atributo","<code>FLAG_PESSOA_FISICA</code>"]],"stage":0},
+    {"id":"regra-2-1","name":"Conta corrente BB única","kind":"Elegibilidade","round":"sync","source":"Leitura de transações recentes","title":"É necessária exatamente uma conta corrente BB elegível.","body":"<p class=\"lead\">Procura um único par preenchido de agência e conta da marca BB nos registros de pessoa física dos produtos 6 e 9.</p>\n      <div class=\"outcomes\"><div><span class=\"yes\">Segue</span><b>Um par válido e convertível</b></div><div><span class=\"no\">Não segue</span><b>Nenhum, mais de um ou par incompatível</b></div></div>\n      <p class=\"annotation\">O mesmo par nos dois produtos conta uma vez. Agência e conta não são publicadas.</p>","tech":[["Produtos","<code>CD_PRD IN (6, 9)</code>"],["Chaves temporárias","<code>CD_UOR_CC</code> e <code>NR_CC</code>"],["Atributo","<code>FLAG_CONTA_CORRENTE_BB_UNICA</code>"]],"stage":1},
+    {"id":"regra-2-4","name":"Macroperfil financeiro","kind":"Elegibilidade","round":"profile","source":"Consulta de macroperfil","title":"O macroperfil mais recente deve ser identificável.","body":"<p class=\"lead\">Para clientes com conta BB única, o Radar busca pelo MCI o macroperfil mais recente dos últimos seis meses, incluindo a data da rodada.</p>\n      <div class=\"outcomes\"><div><span class=\"yes\">Segue</span><b>Um único código preenchido</b><small>O mesmo código pode aparecer mais de uma vez.</small></div><div><span class=\"no\">Não segue</span><b>Sem código ou códigos conflitantes</b><small>A decisão considera a data mais recente.</small></div></div>","tech":[["Fonte","<code>DB2D1D.DVS_GRDR_FNCO_PF</code>"],["Campos publicados","<code>FLAG_MACROPERFIL_VALIDO</code> e <code>CD_MAC_PRFL_CLI_REF</code>"]],"stage":1},
+    {"id":"regra-3-1","name":"Identificação do dia do ciclo","kind":"Definição de período","round":"cycle","source":"Cadastro do ciclo","title":"O dia cadastrado é a referência; na ausência, usa-se o dia 1.","body":"<p class=\"lead\">Consulta o registro mais recente da conta, em lote, para clientes com macroperfil válido.</p><div class=\"outcomes neutral\"><div><span>Cadastro informa o dia</span><b>Salva e usa o dia encontrado</b></div><div><span>Conta consultável, sem dia</span><b>Usa dia 1</b><small>O atributo cadastral fica vazio.</small></div></div>","tech":[["Fonte","<code>DB2GFP.CT_GRDR_FNCO</code>"],["Atributo","<code>DD_INC_MM_CLC_BLC_REF</code>"],["Ausência","O campo fica nulo; o cálculo usa dia 1."]],"stage":1},
+    {"id":"regra-3-2","name":"Período financeiro fechado","kind":"Definição de período","round":"period","source":"Cálculo do período","title":"O ciclo esperado é calculado para cada cliente.","body":"<p class=\"lead\">Não existe um ciclo com as mesmas datas para toda a base. Para cada cliente, o Radar combina a última inclusão com o dia cadastral e identifica o ciclo mensal fechado que esse cliente tem disponível.</p>\n      <p class=\"annotation\">O ciclo atualizado termina no mês da execução ou no mês anterior. Ao avaliar as janelas observadas, use o fim do ciclo calculado para cada cliente.</p>\n      <div class=\"outcomes neutral\"><div><span>Exemplo da regra · abertura no dia 1</span><b>Inclusão em 29/11 → ciclo até 31/10</b><small>O ciclo de novembro ainda não fechou.</small></div><div><span>Exemplo da regra · abertura no dia 1</span><b>Inclusão em 30/11 → ciclo até 30/11</b><small>Novembro já conta quando a inclusão ocorre no fechamento.</small></div></div>\n      <p class=\"annotation\">São exemplos para explicar a regra, não casos individuais identificados na execução. Em meses curtos, a abertura é limitada ao último dia do mês.</p>","tech":[["Entradas","<code>TS_INCL_TRAN_REF</code> e <code>DD_INC_MM_CLC_BLC_REF</code>"],["Atributos","<code>DT_INI_REF</code> e <code>DT_FIM_REF</code>"]],"stage":2},
+    {"id":"regra-3-3","name":"Ciclo atualizado","kind":"Elegibilidade","round":"period","source":"Fim do ciclo e data da execução","title":"O ciclo deve terminar no mês da execução ou no mês anterior.","body":"<p class=\"lead\">Um período calculado fica atualizado quando seu último dia pertence ao mês da execução ou imediatamente anterior. Para uma execução em dezembro, o ciclo deve terminar em novembro ou dezembro.</p><div class=\"outcomes\"><div><span class=\"yes\">Atualizado</span><b>Mês atual ou anterior</b></div><div><span class=\"no\">Desatualizado</span><b>Fora da janela</b></div><div><span>Sem cálculo</span><b>Flag nula</b></div></div>","tech":[["Atributo","<code>FLAG_CICLO_ATUALIZADO</code>: <code>NULL</code> quando não há período calculado."]],"stage":2},
+    {"id":"regra-3-4","name":"Decisão de participação","kind":"Resultado da qualificação","round":"period","stage":2,"title":"A tabela mantém a decisão de participação para cada cliente.","body":"<p class=\"lead\">Cada cliente do Público Base permanece na tabela, com a participação registrada. O resultado diferencia quem avançou para a leitura de movimentos de quem não atendeu a qualificação.</p>","tech":[["Atributo","<code>FLAG_PARTICIPA_RADAR</code>"],["Condições","Pessoa física, conta BB única, macroperfil válido e ciclo atualizado."],["Leitura do funil","O diagnóstico da qualificação guarda o primeiro critério que cada cliente deixou de atender. Os campos da V3 representam o estado de cada regra publicada."],["Participação no lote histórico","A versão histórica exigia renda presumida disponível antes do macroperfil. Na V3, a consulta de macroperfil recebe os MCIs com conta BB única."]]},
+    {"id":"regra-4-1","name":"Transação efetivada","kind":"Seleção de transações","round":"","source":"","title":"Somente transações efetivadas seguem na seleção.","body":"<p class=\"lead\">O Radar aplica o recorte de produtos e verifica o estado de cada transação. Débitos do ciclo também devem estar visíveis ao consumidor.</p><div class=\"criteria\"><div><span>Produtos</span><code>CD_PRD IN (6, 9)</code></div><div><span>Estado efetivado</span><code>CD_EST_TRAN_INST = 0</code></div><div><span>Visibilidade dos débitos</span><code>IN_VSLO_CSM = 'S'</code></div></div>","tech":[["Produtos","<code>CD_PRD IN (6, 9)</code>"],["Estado efetivado","<code>CD_EST_TRAN_INST = 0</code>"],["Visibilidade dos débitos","<code>IN_VSLO_CSM = 'S'</code>"]],"stage":3},
+    {"id":"regra-4-2","name":"Movimentações em reais","kind":"Seleção de transações","round":"","source":"","title":"Apenas valores em reais entram nas somas.","body":"<p class=\"lead\">A moeda é verificada em cada transação. Os contadores elegíveis e os valores financeiros usam movimentos em reais.</p><div class=\"outcomes\"><div><span class=\"yes\">BRL</span><b>Elegível para os agregados</b><small>Os demais critérios do indicador também se aplicam.</small></div><div><span class=\"no\">Outra moeda</span><b>Fora dos agregados em reais</b></div></div>","tech":[["Identificação","<code>CD_TIP_MOE_CRR = 'BRL'</code>"]],"stage":3},
+    {"id":"regra-4-3","name":"Recorte temporal das transações","kind":"Seleção de transações","round":"","source":"","title":"O período oficial define o que pode entrar nas somas.","body":"<p class=\"lead\">A leitura em lote usa o ciclo fechado de cada participante, da data inicial à final, ambas inclusivas.</p><div class=\"formula\"><span>Janela de movimentos</span><b><code>DT_INI_REF</code> até <code>DT_FIM_REF</code></b></div>","tech":[["Data de origem","<code>DT_TRAN</code>"],["Predicado","Início inclusivo e limite exclusivo no dia seguinte ao fim do ciclo."]],"stage":3},
+    {"id":"regra-4-5","name":"Neutralização de PIX próprios","kind":"Reconciliação","round":"","source":"Complemento de transações PIX","title":"O Radar neutraliza o PIX com titularidade própria confirmada.","body":"<p class=\"lead\">O complemento da própria transação PIX informa a contraparte. Se o tipo de pessoa coincide e o CPF ou CNPJ é igual e válido, o movimento é neutralizado.</p><div class=\"outcomes\"><div><span class=\"yes\">Documentos coincidem</span><b>PIX próprio</b><small>Fora da movimentação líquida e dos valores financeiros.</small></div><div><span>Confirmação indisponível</span><b>Movimento mantido</b><small>Segue os demais critérios de elegibilidade.</small></div></div>","tech":[["Fonte complementar","<code>DB2GFP.CMPT_TRAN_RLZD_CC</code>"],["Associação","<code>NR_TRAN_INST_PCT</code>, com tipo de pessoa e documento coincidentes."],["Validação","CPF ou CNPJ no tamanho esperado, dígitos verificadores válidos e rejeição de sequências repetidas."]],"stage":3},
+    {"id":"regra-4-6","name":"Contadores publicados","kind":"Resultado publicado","round":"period","stage":3,"title":"Os contadores distinguem o volume bruto e o líquido.","body":"<p class=\"lead\">O volume em BRL é contado antes e depois da neutralização. No conjunto líquido, entradas e saídas recompõem o total. A contagem de PIX próprio enviado mede os débitos confirmados.</p><div class=\"formula\"><span>Reconciliação do líquido</span><b>Entradas + saídas = total</b></div>","tech":[["Antes da neutralização","<code>QT_MOV_CICLO</code>"],["Depois da neutralização","<code>QT_TRANS_TOTAL</code>, <code>QT_TRANS_ENT</code> e <code>QT_TRANS_SAI</code>"],["Envios próprios","<code>QT_PIX_PROPRIO_ENVIADO_CICLO</code>"],["Identidade de controle","<code>QT_TRANS_ENT + QT_TRANS_SAI = QT_TRANS_TOTAL</code> para cada participante. <code>QT_MOV_CICLO</code> usa o recorte BRL antes da reconciliação."]]},
+    {"id":"regra-5-1","name":"Classificação dos movimentos","kind":"Cálculo e diagnóstico","round":"","source":"Mapa de categorias do Radar Individual","title":"A categoria e a natureza orientam a classificação financeira.","body":"<p class=\"lead\">A categoria original e a natureza contábil determinam a classe financeira. O mapa define separadamente a inclusão no orçamento e no cálculo temático.</p><section class=\"execution-table-card\"><h4>Exemplos de cruzamento com o cadastro</h4><table class=\"execution-table\"><thead><tr><th>Categoria original</th><th>Natureza do movimento</th><th>Correspondência</th></tr></thead><tbody><tr><td>0 · Sem categoria</td><td>Crédito ou débito</td><td>Cadastro com natureza nula</td></tr><tr><td>83 · Sem categoria</td><td>Crédito ou débito</td><td>Cadastro com natureza nula</td></tr><tr><td>448977 · Aplicação</td><td>Débito</td><td>Classe Futuro</td></tr></tbody></table></section><div class=\"process\"><span>Categoria + natureza</span> → <span>Mapa de categorias</span> → <span>Classe financeira</span></div><p class=\"annotation\">Aplicações e resgates podem entrar nas classes temáticas e ficar fora do orçamento. Os movimentos sem correspondência continuam no total elegível e são contados separadamente.</p>","tech":[["Chave do mapa","<code>CD_CTGR_TRAN_OGNL</code> e <code>CD_NTZ_CTB_TRAN</code>"],["Inclusão","<code>IN_PARTICIPA_CALCULO</code> e <code>IN_PARTICIPA_ORCAMENTO</code>"],["Cobertura","<code>QT_TRANS_SEM_CLASSIFICACAO</code>. Os códigos 0 e 83 têm natureza nula no mapa e ficam sem correspondência com crédito ou débito."],["Origem dos exemplos observados","As ondas registram a categoria original e a natureza dos movimentos elegíveis sem correspondência. A V3 publica o total por cliente em <code>QT_TRANS_SEM_CLASSIFICACAO</code>."]],"stage":4},
+    {"id":"regra-5-2","name":"Balança de caixa","kind":"Cálculo e diagnóstico","round":"","source":"","title":"O saldo e a proporção entre entradas e saídas definem a faixa orçamentária.","body":"<div class=\"equations\"><div><span>Saldo orçamentário</span><b>Entradas − Saídas</b></div><div><span>Comprometimento das entradas</span><b>Saídas ÷ Entradas × 100</b></div></div><div class=\"scale\"><div><i></i><b>Superávit acentuado</b><small>Abaixo de 75%</small></div><div><i></i><b>Superávit moderado</b><small>75% a &lt;95%</small></div><div><i></i><b>Equilíbrio</b><small>95% a 105%, inclusive</small></div><div><i></i><b>Déficit moderado</b><small>&gt;105% a 125%</small></div><div><i></i><b>Déficit acentuado</b><small>Acima de 125%</small></div></div><p class=\"annotation\">A razão e a faixa ficam nulas com entradas zero ou negativas ou saídas negativas. Uma razão de 1,05 equivale a 105%.</p>","tech":[["Entradas e saídas","<code>VL_ENT_TOTAL</code> e <code>VL_SAI_TOTAL</code>"],["Saldo e razão","<code>VL_RES_ORC</code> e <code>PC_SAI_ENT</code>"],["Faixa e descrição","<code>CD_FAIXA_ORC</code> e <code>TX_STS_FINAL</code>"],["Base do orçamento","O cenário oficial do Radar Individual já usava entradas realizadas. Na V3, o mapa define os créditos e débitos orçamentários."]],"stage":4},
+    {"id":"regra-5-3","name":"Composição dos gastos","kind":"Cálculo e diagnóstico","round":"","source":"","title":"Cada classe é comparada com o total das saídas temáticas.","body":"<p class=\"lead\">A razão de cada classe usa a soma das cinco classes temáticas do ciclo. O Radar calcula as proporções quando a soma é positiva e os valores líquidos das classes são não negativos.</p><div class=\"formula\"><span>Proporção de uma classe</span><b>Valor da classe ÷ total temático</b></div>","tech":[["Classes","Indeterminadas, essenciais, não essenciais, futuro e obrigações."],["Campos","<code>PC_SAI_IND</code>, <code>PC_SAI_ESS</code>, <code>PC_SAI_NAO_ESS</code>, <code>PC_SAI_FUT</code> e <code>PC_SAI_OBR</code>"],["Denominador histórico","No Individual oficial, a saída de cada classe era dividida pela renda presumida. Na V3, o denominador é a soma das cinco saídas temáticas do ciclo."]],"stage":4},
+    {"id":"regra-6-1","name":"Priorização dos temas","kind":"Priorização","round":"","source":"","title":"As cinco pontuações definem o tema prioritário.","body":"<div class=\"signals\"><span>Concentração dos gastos</span><span>Faixa orçamentária</span><span>Macroperfil</span></div><ol class=\"themes\"><li>Categorização dos Gastos</li><li>Gestão de Orçamento</li><li>Consumo Planejado</li><li>Formação de Reserva</li><li>Uso Consciente do Crédito</li></ol><p class=\"annotation\">Categorização recebe 99 pontos quando os gastos indeterminados superam 75% do total temático. O cálculo exige as cinco notas completas. Empate recebe código 9. Com pontuação incompleta, o tema fica nulo.</p>","tech":[["Concentração","Essenciais: 50% e 75%. Não essenciais e obrigações: 30% e 45%. Futuro: abaixo de 20% gera 2 pontos, de 20% a menos de 30% gera 1, e a partir de 30% gera 0."],["Orçamento","Déficit acentuado gera 2 pontos para essenciais, não essenciais e obrigações; neutro e déficit moderado geram 1. Para futuro, superávit acentuado gera 2; neutro e superávit moderado geram 1."],["Macroperfil","Na ordem essenciais, não essenciais, futuro e obrigações: perfil 1 soma 0, 1, 0, 2; perfil 2 soma 1, 0, 1, 0; perfil 3 soma 1, 0, 2, 0. Demais códigos deixam esses pontos indefinidos."],["Resultado","<code>FL_PONTUACAO_COMPLETA</code>, <code>CD_TEMA_VENCEDOR</code> e <code>TX_TEMA_VENCEDOR</code>."]],"stage":5},
+    {"id":"regra-6-2","stage":5,"name":"Casos de conferência","kind":"Exemplos sintéticos","round":"profile","source":"","title":"Como a troca do denominador muda o tema","body":"<p class=\"lead\"><strong>Exemplo ilustrativo.</strong> Um cliente de macroperfil 1 tem R$ 1.000 em entradas e R$ 1.000 em saídas orçamentárias. Os gastos temáticos somam R$ 1.000, e a renda presumida de referência é R$ 2.000.</p><div class=\"equations\"><div><span>Saldo nos dois cálculos</span><b>R$ 1.000 − R$ 1.000 = R$ 0</b></div><div><span>Comprometimento e faixa</span><b>R$ 1.000 ÷ R$ 1.000 = 100% · Neutro</b></div></div><section class=\"execution-table-card worked-example\"><h4>Um denominador diferente para os mesmos gastos</h4><div class=\"evidence-scroll wide-evidence\" tabindex=\"0\" role=\"region\" aria-label=\"Um denominador diferente para os mesmos gastos\"><table class=\"execution-table\"><thead><tr><th scope=\"col\">Classe</th><th scope=\"col\">Saída no ciclo</th><th scope=\"col\">Individual ÷ R$ 2.000</th><th scope=\"col\">V3 ÷ R$ 1.000</th></tr></thead><tbody><tr><th scope=\"row\">Indeterminadas</th><td>R$ 800</td><td>800 ÷ 2.000 = 40%</td><td>800 ÷ 1.000 = 80%</td></tr><tr><th scope=\"row\">Essenciais</th><td>R$ 200</td><td>200 ÷ 2.000 = 10%</td><td>200 ÷ 1.000 = 20%</td></tr><tr><th scope=\"row\">Não essenciais</th><td>R$ 0</td><td>0 ÷ 2.000 = 0%</td><td>0 ÷ 1.000 = 0%</td></tr><tr><th scope=\"row\">Futuro</th><td>R$ 0</td><td>0 ÷ 2.000 = 0%</td><td>0 ÷ 1.000 = 0%</td></tr><tr><th scope=\"row\">Obrigações</th><td>R$ 0</td><td>0 ÷ 2.000 = 0%</td><td>0 ÷ 1.000 = 0%</td></tr></tbody></table></div></section><p class=\"annotation\">Para os temas 2 a 5, as parcelas aparecem na ordem concentração, orçamento e macroperfil. Categorização usa somente a proporção dos gastos indeterminados.</p><section class=\"execution-table-card worked-example\"><h4>Como o denominador altera as cinco notas</h4><div class=\"evidence-scroll wide-evidence\" tabindex=\"0\" role=\"region\" aria-label=\"Como o denominador altera as cinco notas\"><table class=\"execution-table\"><thead><tr><th scope=\"col\">Tema</th><th scope=\"col\">Conta no Individual</th><th scope=\"col\">Conta na V3</th></tr></thead><tbody><tr><th scope=\"row\">1 · Categorização dos Gastos</th><td>40% → 0</td><td>80% → 99</td></tr><tr><th scope=\"row\">2 · Gestão de Orçamento</th><td>0 + 1 + 0 = 1</td><td>0 + 1 + 0 = 1</td></tr><tr><th scope=\"row\">3 · Consumo Planejado</th><td>0 + 1 + 1 = 2</td><td>0 + 1 + 1 = 2</td></tr><tr><th scope=\"row\">4 · Formação de Reserva</th><td>2 + 1 + 0 = 3</td><td>2 + 1 + 0 = 3</td></tr><tr><th scope=\"row\">5 · Uso Consciente do Crédito</th><td>0 + 1 + 2 = 3</td><td>0 + 1 + 2 = 3</td></tr></tbody></table></div></section><div class=\"outcomes neutral\"><div><span>Individual</span><b>Empate · 3 pontos</b><small>Formação de Reserva e Uso Consciente do Crédito.</small></div><div><span>V3</span><b>Categorização dos Gastos · 99 pontos</b><small>Os indeterminados superaram 75% das saídas temáticas.</small></div></div><div class=\"outcomes neutral\"><div><span>Déficit e crédito</span><b>Tema 5</b><small>Entradas de R$ 1.020,20 e saídas de R$ 1.100,00 dão saldo de −R$ 79,80. Com macroperfil 1, os pontos são 0, 2, 2, 2 e 3.</small></div><div><span>Limite de categorização</span><b>Código 9</b><small>R$ 100,00 de entradas e saídas, com R$ 75,00 indeterminados e R$ 25,00 essenciais. No macroperfil 1, Reserva e Crédito empatam com 3 pontos.</small></div></div>","tech":[["Caso deficitário","Saídas temáticas: R$ 700,00 essenciais, R$ 100,00 não essenciais, R$ 50,00 futuro e R$ 300,00 obrigações."],["Limiar de 75%","A nota de categorização é zero no limite exato. Acima do limite, a nota é 99."],["Referências","<a href=\"memoria-radar/regras.md#regras-do-individual-e-seus-limites\">Régua histórica</a> · <a href=\"rotina-principal-v3-experimento.ipynb\">Cálculo da V3</a>"]]},
+    {"id":"regra-6-3","stage":5,"name":"Publicação e homologação","kind":"Contrato de saída","round":"params","source":"","title":"A V3 publica 48 campos por cliente e data de execução.","body":"<p class=\"lead\">A rotina executa a qualificação e o cálculo, materializa o candidato em Parquet e valida o staging antes do append na <code>ANL_RADAR_FNC_CLI_V3</code>.</p><div class=\"process\"><span>Candidato validado</span> → <span>Append na V3</span> → <span>Auditoria</span></div><p class=\"annotation\"><a href=\"DDL_RADAR_MODELAGEM_V3.ipynb\">DDL da V3</a> · <a href=\"rotina-principal-v3-experimento.ipynb\">Rotina da rodada</a> · <a href=\"src/estudo_final_v3.ipynb\">Auditoria da publicação</a></p>","tech":[["Grão e contrato","O grão é <code>DT_EXEA</code> + <code>CD_CLI_REF</code>. A publicação projeta os 48 campos na ordem e nos tipos do catálogo."],["Igualdade após o append","A auditoria compara valores e multiplicidade com o candidato validado. Appends anteriores podem compor o acumulado da mesma data em Modelagem."],["Escopo das checagens","A auditoria confirma a publicação e a coerência das regras verificadas. A homologação financeira na origem exige uma referência independente."]]},
+    {"id":"regra-6-4","stage":5,"name":"Participantes sem tema","kind":"Resultado da execução","round":"profile","source":"","title":"Participação e pontuação têm condições próprias.","body":"<p class=\"lead\">A participação confirma pessoa física, conta única, macroperfil válido e ciclo atualizado. A recomendação exige também as cinco notas. A composição depende de saídas temáticas com total positivo e classes não negativas. A faixa exige entradas positivas e saídas orçamentárias não negativas.</p>","tech":[["Composição","Uma base temática zerada ou uma classe negativa pode deixar as proporções indefinidas."],["Orçamento","Os totais observados no ciclo determinam se há faixa orçamentária."],["Cobertura","O cruzamento por participante distingue lacunas do mapa, ausência de transações elegíveis e falta de base para pontuar."],["População da análise","Usar <code>FLAG_PARTICIPA_RADAR = 'true'</code>. A completude usa <code>FL_PONTUACAO_COMPLETA</code> e as cinco notas. As causas combinam a base temática, a faixa e o macroperfil."],["Denominador da cobertura","Entre participantes com transações elegíveis, cobertura completa exige <code>QT_TRANS_TOTAL &gt; 0</code> e <code>QT_TRANS_SEM_CLASSIFICACAO = 0</code>."]]}
+  ],
+  fields: [
+    {"name":"DT_EXEA","desc":"Data da execução","source":"Parâmetro da execução","from":"","round":"params","type":"DATE"},
+    {"name":"CD_CLI_REF","desc":"MCI avaliado","source":"Leitura de transações recentes","from":"","round":"sync","type":"INT"},
+    {"name":"TS_INCL_TRAN_REF","desc":"Última inclusão na janela, obtida com MAX(TS_INCL_TRAN) por CD_CLI","source":"Leitura de transações recentes","from":"regra-1-1","round":"sync","type":"TIMESTAMP"},
+    {"name":"FLAG_AGRO","desc":"True quando o MCI está fora dos nichos Agro consultados. False quando é identificado como Agro.","source":"Consulta Agro","from":"regra-1-3","round":"agro","type":"STRING"},
+    {"name":"FLAG_PESSOA_FISICA","desc":"Indica se o MCI está identificado como pessoa física","source":"Leitura de transações recentes","from":"regra-1-2","round":"sync","type":"STRING"},
+    {"name":"FLAG_CONTA_CORRENTE_BB_UNICA","desc":"Indica se foi identificada uma única conta corrente BB em formato válido para consultar o ciclo","source":"Leitura de transações recentes","from":"regra-2-1","round":"sync","type":"STRING"},
+    {"name":"DD_INC_MM_CLC_BLC_REF","desc":"Dia do ciclo cadastrado, nulo quando o cadastro não informa o dia","source":"Cadastro do ciclo","from":"regra-3-1","round":"cycle","type":"SMALLINT"},
+    {"name":"FLAG_MACROPERFIL_VALIDO","desc":"Indica se há um único código preenchido na data de perfil mais recente nos últimos seis meses","source":"Consulta de macroperfil","from":"regra-2-4","round":"profile","type":"STRING"},
+    {"name":"CD_MAC_PRFL_CLI_REF","desc":"Macroperfil usado na pontuação","source":"Consulta de macroperfil","from":"regra-2-4","round":"profile","type":"INT"},
+    {"name":"DT_INI_REF","desc":"Data inicial do período de análise do MCI","source":"Cálculo do período","from":"regra-3-2","round":"period","type":"DATE"},
+    {"name":"DT_FIM_REF","desc":"Data final do período de análise do MCI","source":"Cálculo do período","from":"regra-3-2","round":"period","type":"DATE"},
+    {"name":"FLAG_CICLO_ATUALIZADO","desc":"True quando o fim do ciclo pertence ao mês da execução ou ao mês anterior. False para outro mês. Nulo sem período calculado.","source":"Fim do ciclo e data da execução","from":"regra-3-3","round":"period","type":"STRING"},
+    {"name":"FLAG_PARTICIPA_RADAR","desc":"True quando pessoa física, conta BB única, macroperfil válido e ciclo atualizado são confirmados. False nos demais casos.","from":"regra-3-4","source":"Qualificação e período","round":"period","type":"STRING"},
+    {"name":"QT_MOV_CICLO","desc":"Quantidade de movimentos elegíveis em BRL no ciclo oficial antes da reconciliação","from":"regra-4-6","source":"Agregação dos movimentos","round":"period","type":"BIGINT"},
+    {"name":"QT_TRANS_TOTAL","desc":"Quantidade de movimentos elegíveis em BRL no ciclo oficial após a reconciliação","from":"regra-4-6","source":"Agregação dos movimentos","round":"period","type":"BIGINT"},
+    {"name":"QT_PIX_PROPRIO_ENVIADO_CICLO","desc":"Quantidade de débitos PIX elegíveis em BRL no ciclo oficial com mesma titularidade validada por chave transacional","from":"regra-4-6","source":"Agregação dos movimentos","round":"period","type":"BIGINT"},
+    {"name":"QT_TRANS_ENT","desc":"Quantidade de créditos elegíveis em BRL no ciclo oficial após a neutralização de PIX próprios confirmados. Zero sem créditos elegíveis e nulo fora da avaliação.","source":"Contadores por cliente e ciclo","round":"period","type":"BIGINT","from":"regra-4-6"},
+    {"name":"QT_TRANS_SAI","desc":"Quantidade de débitos entre os movimentos de QT_TRANS_TOTAL","source":"Contadores por cliente e ciclo","round":"period","type":"BIGINT","from":"regra-4-6"},
+    {"name":"QT_TRANS_SEM_CLASSIFICACAO","desc":"Quantidade de movimentos de QT_TRANS_TOTAL sem correspondência no mapa","source":"Mapa e agregação por classe","round":"period","type":"BIGINT","from":"regra-5-1"},
+    {"name":"VL_ENT_TOTAL","desc":"Créditos em BRL elegíveis para o orçamento do ciclo","source":"Agregação e diagnóstico orçamentário","round":"period","type":"DECIMAL(25,2)","from":"regra-5-2"},
+    {"name":"VL_SAI_TOTAL","desc":"Débitos em BRL elegíveis para o orçamento do ciclo","source":"Agregação e diagnóstico orçamentário","round":"period","type":"DECIMAL(25,2)","from":"regra-5-2"},
+    {"name":"VL_ENT_REN","desc":"Créditos observados da classe Renda","source":"Mapa e agregação por classe","round":"period","type":"DECIMAL(25,2)","from":"regra-5-1"},
+    {"name":"VL_ENT_EST","desc":"Créditos observados da classe Estorno","source":"Mapa e agregação por classe","round":"period","type":"DECIMAL(25,2)","from":"regra-5-1"},
+    {"name":"VL_ENT_RESG","desc":"Créditos observados da classe Resgate","source":"Mapa e agregação por classe","round":"period","type":"DECIMAL(25,2)","from":"regra-5-1"},
+    {"name":"VL_SAI_IND","desc":"Débitos temáticos indeterminados","source":"Mapa e agregação por classe","round":"period","type":"DECIMAL(25,2)","from":"regra-5-1"},
+    {"name":"VL_SAI_ESS","desc":"Débitos temáticos essenciais","source":"Mapa e agregação por classe","round":"period","type":"DECIMAL(25,2)","from":"regra-5-1"},
+    {"name":"VL_SAI_NAO_ESS","desc":"Débitos temáticos não essenciais","source":"Mapa e agregação por classe","round":"period","type":"DECIMAL(25,2)","from":"regra-5-1"},
+    {"name":"VL_SAI_FUT","desc":"Débitos temáticos de futuro ou reserva","source":"Mapa e agregação por classe","round":"period","type":"DECIMAL(25,2)","from":"regra-5-1"},
+    {"name":"VL_SAI_OBR","desc":"Débitos temáticos de obrigações","source":"Mapa e agregação por classe","round":"period","type":"DECIMAL(25,2)","from":"regra-5-1"},
+    {"name":"VL_RES_ORC","desc":"Entradas orçamentárias menos saídas orçamentárias","source":"Agregação e diagnóstico orçamentário","round":"period","type":"DECIMAL(26,2)","from":"regra-5-2"},
+    {"name":"PC_SAI_ENT","desc":"Razão das saídas orçamentárias sobre entradas positivas. Nula para saídas negativas ou base ausente","source":"Agregação e diagnóstico orçamentário","round":"period","type":"DECIMAL(31,6)","from":"regra-5-2"},
+    {"name":"CD_FAIXA_ORC","desc":"Faixa do comprometimento: 0 neutra, 1 e 2 déficit, 3 e 4 superávit","source":"Agregação e diagnóstico orçamentário","round":"period","type":"INT","from":"regra-5-2"},
+    {"name":"TX_STS_FINAL","desc":"Descrição da faixa orçamentária","source":"Agregação e diagnóstico orçamentário","round":"period","type":"STRING","from":"regra-5-2"},
+    {"name":"PC_SAI_IND","desc":"Proporção de saídas indeterminadas sobre o total temático","source":"Composição das saídas temáticas","round":"period","type":"DECIMAL(9,6)","from":"regra-5-3"},
+    {"name":"PC_SAI_ESS","desc":"Proporção de saídas essenciais sobre o total temático","source":"Composição das saídas temáticas","round":"period","type":"DECIMAL(9,6)","from":"regra-5-3"},
+    {"name":"PC_SAI_NAO_ESS","desc":"Proporção de saídas não essenciais sobre o total temático","source":"Composição das saídas temáticas","round":"period","type":"DECIMAL(9,6)","from":"regra-5-3"},
+    {"name":"PC_SAI_FUT","desc":"Proporção de saídas para futuro sobre o total temático","source":"Composição das saídas temáticas","round":"period","type":"DECIMAL(9,6)","from":"regra-5-3"},
+    {"name":"PC_SAI_OBR","desc":"Proporção de saídas de obrigações sobre o total temático","source":"Composição das saídas temáticas","round":"period","type":"DECIMAL(9,6)","from":"regra-5-3"},
+    {"name":"NR_PONT_IND_FIM","desc":"Pontuação de Categorização dos Gastos","source":"Motor de pontuação","round":"profile","type":"INT","from":"regra-6-1"},
+    {"name":"NR_PONT_ESS_FIM","desc":"Pontuação de Gestão de Orçamento","source":"Motor de pontuação","round":"profile","type":"INT","from":"regra-6-1"},
+    {"name":"NR_PONT_NAO_ESS_FIM","desc":"Pontuação de Consumo Planejado","source":"Motor de pontuação","round":"profile","type":"INT","from":"regra-6-1"},
+    {"name":"NR_PONT_FUT_FIM","desc":"Pontuação de Formação de Reserva","source":"Motor de pontuação","round":"profile","type":"INT","from":"regra-6-1"},
+    {"name":"NR_PONT_OBR_FIM","desc":"Pontuação de Uso Consciente do Crédito","source":"Motor de pontuação","round":"profile","type":"INT","from":"regra-6-1"},
+    {"name":"FL_PONTUACAO_COMPLETA","desc":"S quando os cinco temas têm pontuação e N quando a avaliação está incompleta. Nulo fora da participação","source":"Motor de pontuação","round":"profile","type":"STRING","from":"regra-6-1"},
+    {"name":"NR_PONT_MAX","desc":"Maior pontuação dentre os cinco temas quando a pontuação está completa","source":"Motor de pontuação","round":"profile","type":"INT","from":"regra-6-1"},
+    {"name":"QT_TEMAS_PONT_MAX","desc":"Quantidade de temas com a maior pontuação completa","source":"Motor de pontuação","round":"profile","type":"INT","from":"regra-6-1"},
+    {"name":"CD_TEMA_VENCEDOR","desc":"Código de 1 a 5 para vencedor único, 9 para empate e nulo para pontuação incompleta","source":"Motor de pontuação","round":"profile","type":"INT","from":"regra-6-1"},
+    {"name":"TX_TEMA_VENCEDOR","desc":"Nome do tema prioritário ou Empate quando a maior pontuação é compartilhada","source":"Motor de pontuação","round":"profile","type":"STRING","from":"regra-6-1"}
+  ]
+};
+const {stages,rules,fields}=DATA;const $=id=>document.getElementById(id);let current=0,full=false,page=0,pages=[],schemaPage=0,schemaPages=[];const remembered=new Map();const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const color=x=>x?`--round:var(--${x})`:'';
+const ruleOrder = stages.flatMap(stage => stage.rules);
+const relatorioV3 = JSON.parse($('rodada-v3').textContent);
+const colunasDeQualificacao = [
+    'FLAG_PESSOA_FISICA','FLAG_CONTA_CORRENTE_BB_UNICA','FLAG_MACROPERFIL_VALIDO','FLAG_CICLO_ATUALIZADO',
+];
+const criteriosInformados = relatorioV3?.execucao?.criterios_participacao;
+const rodadaV3 = Array.isArray(criteriosInformados) && criteriosInformados.join('|') === colunasDeQualificacao.join('|')
+    ? relatorioV3 : null;
+const publicacaoV3 = rodadaV3?.publicacao;
+const conciliacoesV3 = rodadaV3?.conciliacoes;
+const execucaoV3 = rodadaV3?.execucao;
+const resultadoV3 = publicacaoV3?.conferencia === 'CONFIRMADA' ? rodadaV3?.resultado : null;
+const diagnosticosV3 = resultadoV3 && conciliacoesV3?.status_evidencias === 'CONFERIDA'
+    ? rodadaV3.evidencias_para_apresentacao
+    : null;
+
+const inteiroBR = new Intl.NumberFormat('pt-BR', {maximumFractionDigits:0});
+const decimalBR = new Intl.NumberFormat('pt-BR', {minimumFractionDigits:2,maximumFractionDigits:2});
+const taxaBR = new Intl.NumberFormat('pt-BR', {minimumFractionDigits:2,maximumFractionDigits:6});
+const moedaBR = new Intl.NumberFormat('pt-BR', {style:'currency',currency:'BRL'});
+const semMedicao = '—';
+const numerico = valor => valor != null && valor !== '' && Number.isFinite(Number(valor));
+const quantidade = valor => numerico(valor) ? inteiroBR.format(Number(valor)) : semMedicao;
+const reais = valor => numerico(valor) ? moedaBR.format(Number(valor)) : semMedicao;
+const segundos = valor => numerico(valor) ? decimalBR.format(Number(valor)) + ' s' : semMedicao;
+const mebibytes = valor => numerico(valor) ? decimalBR.format(Number(valor) / 1048576) + ' MiB' : semMedicao;
+const percentual = valor => numerico(valor) ? taxaBR.format(Number(valor)) + '%' : semMedicao;
+const proporcao = (parcela,total) => numerico(parcela) && Number(total) > 0 ? percentual(100 * Number(parcela) / Number(total)) : semMedicao;
+const comDenominador = (taxa,base) => taxa === semMedicao ? semMedicao : taxa + ' ' + base;
+const dataBR = valor => typeof valor === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(valor)
+    ? valor.split('-').reverse().join('/') : semMedicao;
+const mesBR = valor => typeof valor === 'string' && /^\d{4}-\d{2}$/.test(valor)
+    ? valor.slice(5) + '/' + valor.slice(0,4) : semMedicao;
+const naturezaBR = valor => ({C:'Crédito',D:'Débito'})[valor] ?? valor ?? semMedicao;
+const situacaoBR = valor => ({
+    CONFIRMADA:'Confirmada',DIVERGENTE:'Divergente',INCONCLUSIVA:'Inconclusiva',
+    RODADA_VAZIA:'Rodada vazia',CONFERIDA:'Conferidas',INCOMPLETA:'Incompletas',
+    IGUALDADE_EXATA:'Igualdade exata',CANDIDATO_INDISPONIVEL:'Candidato indisponível',
+    IGUALDADE_JA_CONFIRMADA_NESTA_APLICACAO:'Igualdade conferida nesta aplicação',
+})[valor] ?? valor ?? semMedicao;
+
+function quadroV3(titulo, colunas, linhas, nota = '', vazio = 'Aguardando a rodada V3.') {
+    return {titulo,colunas,linhas,nota,vazio};
+}
+
+function ordenarFrequencias(frequencias) {
+    return Object.entries(frequencias ?? {}).sort(([a,x],[b,y]) => Number(y) - Number(x) || a.localeCompare(b,'pt-BR'));
+}
+
+function rankingV3(ranking, converter, rotulo, colunas) {
+    if (!ranking) return [];
+    const linhas = (ranking.top ?? []).map(item => [...converter(item),quantidade(item.quantidade)]);
+    if (Number(ranking.demais) > 0) {
+        linhas.push([rotulo,...Array(colunas - 2).fill(semMedicao),quantidade(ranking.demais)]);
+    }
+    return linhas;
+}
+
+const qualV3 = diagnosticosV3?.qualificacao_e_ciclos;
+const mapaV3 = diagnosticosV3?.movimentos_sem_mapa;
+const pontosV3 = diagnosticosV3?.cobertura_e_pontuacao;
+const financeirosV3 = resultadoV3?.valores_financeiros ?? {};
+const basesV3 = resultadoV3?.bases_financeiras ?? {};
+const contadoresV3 = resultadoV3?.contadores ?? {};
+const etapasV3 = execucaoV3?.etapas ?? [];
+const perfisV3 = new Map((resultadoV3?.perfil_colunas ?? []).map(campo => [campo.campo,campo]));
+const aguardando = relatorioV3 && !rodadaV3
+    ? 'Aguardando relatório da V3 com os quatro critérios atuais'
+    : 'Aguardando a rodada V3';
+const verificacaoPublicacao = resultadoV3 ? 'Tabela V3, arquivos da rodada' :
+    (rodadaV3 ? 'Aguardando publicação conferida da V3' : aguardando);
+const verificacaoDiagnostico = diagnosticosV3 ? 'Diagnóstico da rodada V3 conciliado com a publicação' :
+    (rodadaV3 ? 'Aguardando diagnóstico conciliado da V3' : aguardando);
+const verificacaoExecucao = rodadaV3 ? 'Métricas da execução da V3 em Modelagem' : aguardando;
+const criteriosV3 = ['Pessoa física','Conta BB única','Macroperfil válido','Ciclo atualizado'];
+
+function tabelaPublicoBase() {
+    return [quadroV3('Público base da rodada',['Medida','Quantidade'],[
+        ['Linhas do público avaliado',quantidade(resultadoV3?.linhas)],
+        ['MCIs distintos no recorte',quantidade(resultadoV3?.mcis_distintos)],
+    ],'O público inclui os clientes que seguem e os que saem nos critérios seguintes.')];
+}
+
+function tabelaUltimaInclusao() {
+    const nulos = perfisV3.get('TS_INCL_TRAN_REF')?.nulos;
+    const total = resultadoV3?.linhas;
+    const preenchidos = numerico(total) && numerico(nulos) ? Number(total) - Number(nulos) : null;
+    return [quadroV3('Última inclusão por MCI na rodada',['Campo','Preenchidos','Nulos'],[
+        ['TS_INCL_TRAN_REF',quantidade(preenchidos),quantidade(nulos)],
+    ],'As contagens usam as linhas do público avaliado na tabela publicada.')];
+}
+
+function tabelaAgro() {
+    const total = resultadoV3?.linhas;
+    const agro = resultadoV3?.mcis_agro;
+    return [quadroV3('Clientes identificados nos nichos Agro',['Medida','Clientes','% do público base'],[
+        ["FLAG_AGRO = 'false'",quantidade(agro),proporcao(agro,total)],
+    ],'O indicador usa false para quem foi localizado nos nichos Agro consultados.')];
+}
+
+function etapasFunil() {
+    const primeiraSaida = qualV3?.primeiro_criterio_nao_atendido;
+    let restantes = primeiraSaida ? Number(qualV3.populacao) : null;
+    return criteriosV3.map(criterio => {
+        const entraram = restantes;
+        const sairam = primeiraSaida ? Number(primeiraSaida[criterio] ?? 0) : null;
+        if (restantes !== null) restantes -= sairam;
+        return {criterio,entraram,sairam,passaram:restantes};
+    });
+}
+
+function tabelaCriterio(criterio) {
+    const {entraram,sairam,passaram} = etapasFunil().find(etapa => etapa.criterio === criterio);
+    return [quadroV3(criterio + ' na rodada',['Medida','Clientes'],[
+        ['Chegaram ao critério',quantidade(entraram)],
+        ['Saíram no critério',quantidade(sairam)],
+        ['Passaram no critério',quantidade(passaram)],
+    ],'A contagem parte dos clientes que passaram pelos critérios anteriores do funil.')];
+}
+
+function tabelaDiaDoCiclo() {
+    return [quadroV3('Top 5 de dias de ciclo entre participantes',['Dia cadastrado','Clientes'],
+        rankingV3(qualV3?.dia_do_ciclo_entre_participantes,item => [
+            item.dia_cadastrado == null ? 'Dia ausente no cadastro' : quantidade(item.dia_cadastrado),
+        ],'Demais dias',2),'Participantes sem dia cadastrado: ' + quantidade(qualV3?.participantes_sem_dia_cadastrado) +
+            '. Para esses casos, o cálculo usa o dia 1.',
+        qualV3 ? 'Nenhum dia de ciclo observado neste grupo.' : undefined)];
+}
+
+function tabelasCiclos() {
+    const colunas = ['Início do ciclo','Fim do ciclo','Clientes'];
+    const datas = item => [dataBR(item.inicio),dataBR(item.fim)];
+    return [
+        quadroV3('Top 5 de janelas entre participantes',colunas,
+            rankingV3(qualV3?.janelas_participantes,datas,'Demais janelas',3),'',
+            qualV3 ? 'Nenhuma janela observada neste grupo.' : undefined),
+        quadroV3('Top 5 de janelas fora da participação',colunas,
+            rankingV3(qualV3?.janelas_com_periodo_sem_participacao,datas,'Demais janelas',3),
+            'Recorte de clientes com início e fim de ciclo calculados.',
+            qualV3 ? 'Nenhuma janela observada neste grupo.' : undefined),
+    ];
+}
+
+function tabelaMesDoCiclo() {
+    const meses = (qualV3?.mes_fim_ciclo ?? []).map(item => [
+        mesBR(item.mes),item.participa === 'true' ? 'Participa' : 'Fora da participação',quantidade(item.clientes),
+    ]);
+    return [quadroV3('Mês de fechamento do ciclo',['Mês do fim','Participação','Clientes'],meses,
+        'A tabela considera clientes com fim de ciclo preenchido. O indicador de participação agrega todos os critérios.',
+        qualV3 ? 'Nenhum ciclo com fim preenchido.' : undefined)];
+}
+
+function tabelaFunil() {
+    const linhas = etapasFunil().map(({criterio,passaram,sairam}) => [
+        criterio,quantidade(passaram),quantidade(sairam),proporcao(passaram,qualV3?.populacao),
+    ]);
+    return [quadroV3('Funil acumulado',['Critério','Clientes que passaram','Saíram nesta etapa','% do público base'],linhas,
+        'Cada cliente que sai é contado no primeiro critério que deixou de atender.')];
+}
+
+function tabelaContadores() {
+    const indicadores = [
+        ['Movimentos BRL antes da reconciliação','QT_MOV_CICLO'],
+        ['Transações elegíveis após a reconciliação','QT_TRANS_TOTAL'],
+        ['Entradas elegíveis','QT_TRANS_ENT'],
+        ['Saídas elegíveis','QT_TRANS_SAI'],
+        ['PIX próprio enviado','QT_PIX_PROPRIO_ENVIADO_CICLO'],
+    ];
+    return [quadroV3('Conciliação dos contadores',['Medida','Campo publicado','Soma'],indicadores
+        .map(([nome,campo]) => [nome,campo,quantidade(contadoresV3[campo])]),
+        'Entradas e saídas devem recompor o total elegível. O contador de PIX próprio acompanha os envios confirmados.')];
+}
+
+function tabelaPixProprio() {
+    return [quadroV3('PIX próprio enviado na rodada',['Medida','Quantidade'],[
+        ['Envios próprios confirmados',quantidade(contadoresV3.QT_PIX_PROPRIO_ENVIADO_CICLO)],
+    ],'A contagem soma QT_PIX_PROPRIO_ENVIADO_CICLO no recorte publicado.')];
+}
+
+function tabelaMovimentosBRL() {
+    return [{...quadroV3('Movimentos em reais',['Medida','Quantidade'],[
+        ['Linhas lidas nas ondas',quantidade(conciliacoesV3?.linhas_lidas_nas_ondas ?? execucaoV3?.movimentos_extraidos)],
+        ['Movimentos BRL no ciclo',quantidade(contadoresV3.QT_MOV_CICLO)],
+        ['Diferença entre os escopos medidos',quantidade(conciliacoesV3?.diferenca_linhas_ondas_e_movimentos_brl)],
+    ],'As linhas lidas e os movimentos BRL usam escopos distintos. A atribuição da diferença exige conferência na origem.'),
+        origem:resultadoV3 ? 'Extração das ondas e tabela V3 publicada' : verificacaoExecucao,
+    }];
+}
+
+function tabelaOndas() {
+    const ondas = execucaoV3?.extracao?.perfil_ondas;
+    return [quadroV3('Extração das janelas por ondas',['Medida','Resultado'],[
+        ['Ondas concluídas',quantidade(execucaoV3?.ondas_concluidas)],
+        ['Falhas durante a extração',quantidade(execucaoV3?.falhas_extracao)],
+        ['Tempo da etapa de leitura',segundos(etapasV3.find(etapa => etapa.etapa === 'Leitura dos movimentos')?.segundos)],
+        ['Mediana por onda',segundos(ondas?.segundos_mediana)],
+        ['P95 por onda',segundos(ondas?.segundos_p95)],
+    ],'A etapa de leitura inclui JDBC, tratamento e commit.')];
+}
+
+function tabelasMapa() {
+    const total = mapaV3?.movimentos;
+    const causas = ordenarFrequencias(mapaV3?.motivos).map(([motivo,valor]) => [
+        motivo,quantidade(valor),proporcao(valor,total),
+    ]);
+    const pares = rankingV3(mapaV3?.top_pares, item => [
+        item.categoria_original ?? 'Nula',naturezaBR(item.natureza),
+        item.motivo,item.nome_no_cadastro ?? semMedicao,
+    ],'Demais pares',5);
+    return [
+        quadroV3('Motivos da falta de correspondência',['Motivo','Movimentos','% dos sem mapa'],causas,
+            'Movimentos sem mapa: ' + quantidade(total) + ' (' +
+            comDenominador(proporcao(total,contadoresV3.QT_TRANS_TOTAL),'das transações elegíveis') +
+            '). Participantes com pelo menos um movimento nessa condição: ' +
+            quantidade(resultadoV3?.participantes_com_movimentos_sem_mapa) + '.',
+            mapaV3 ? 'Nenhum movimento sem mapa no diagnóstico.' : undefined),
+        quadroV3('Top 5 de pares sem correspondência',['Categoria original','Natureza contábil','Motivo','Nome no cadastro','Movimentos'],
+            pares,'Ocorrências agregadas por categoria e natureza. Os exemplos de cadastro da regra ilustram correspondências possíveis.',
+            mapaV3 ? 'Nenhum par sem correspondência no diagnóstico.' : undefined),
+        quadroV3('Top 5 de exemplos agregados das ondas',
+            ['Categoria original','Natureza contábil','Categoria registrada','Tipo de transação','Movimentos'],
+            rankingV3(mapaV3?.top_exemplos_agregados,item => [
+                item.categoria_original ?? 'Nula',naturezaBR(item.natureza),
+                item.categoria_registrada ?? semMedicao,item.tipo_transacao ?? semMedicao,
+            ],'Demais combinações',5),'As linhas combinam os atributos registrados na extração.',
+            mapaV3 ? 'Nenhum exemplo observado no diagnóstico.' : undefined),
+    ];
+}
+
+function tabelaFaixas() {
+    const bandas = [
+        [4,'Superavitário acentuado'],[3,'Superavitário moderado'],[0,'Neutro'],
+        [1,'Deficitário moderado'],[2,'Deficitário acentuado'],
+    ];
+    const contagens = bandas.map(([codigo,nome]) => [nome,resultadoV3?.distribuicao_faixas?.[codigo]]);
+    contagens.push(['Sem faixa',resultadoV3?.participantes_sem_faixa]);
+    const entradas = basesV3.entradas_orcamento;
+    const saidas = basesV3.saidas_orcamento;
+    const temTotais = numerico(entradas) && numerico(saidas);
+    const comprometimento = temTotais && Number(saidas) >= 0 ? proporcao(saidas,entradas) : semMedicao;
+    return [
+        quadroV3('Orçamento com os totais da rodada',['Medida','Conta','Resultado'],[
+            ['Saldo agregado',temTotais ? reais(entradas) + ' − ' + reais(saidas) : 'Entradas − saídas',
+                reais(financeirosV3.VL_RES_ORC)],
+            ['Comprometimento dos totais',temTotais ? reais(saidas) + ' ÷ ' + reais(entradas) + ' × 100' : 'Saídas ÷ entradas × 100',
+                comprometimento],
+    ],'O saldo agregado é a soma de VL_RES_ORC. A razão acima usa as somas da rodada. A faixa orçamentária é calculada por cliente.'),
+        quadroV3('Faixas entre participantes',['Faixa','Clientes','% dos participantes'],contagens.map(([nome,valor]) => [
+            nome,quantidade(valor),proporcao(valor,resultadoV3?.participantes),
+        ]),'A faixa é calculada por cliente. O percentual da tabela usa todos os participantes.'),
+        quadroV3('Totais do orçamento e da base temática',['Base','Entradas','Saídas'],[
+            ['Orçamento',reais(basesV3.entradas_orcamento),reais(basesV3.saidas_orcamento)],
+            ['Temas',reais(basesV3.entradas_tematicas),reais(basesV3.saidas_tematicas)],
+        ],'Os totais usam os critérios de inclusão do mapa para cada base. Saldo orçamentário da rodada: ' +
+            reais(financeirosV3.VL_RES_ORC) + '.'),
+    ];
+}
+
+function tabelaComposicao() {
+    const classes = [
+        ['Indeterminadas','VL_SAI_IND'],['Essenciais','VL_SAI_ESS'],['Não essenciais','VL_SAI_NAO_ESS'],
+        ['Futuro','VL_SAI_FUT'],['Obrigações','VL_SAI_OBR'],
+    ];
+    const total = basesV3.saidas_tematicas;
+    const participacao = basesV3.participacao_de_cada_classe_nas_saidas_tematicas_pct;
+    return [quadroV3('Cinco contas com as saídas da rodada',['Classe','Valor da classe ÷ total temático','% do total temático'],
+        classes.map(([nome,campo]) => {
+            const valor = financeirosV3[campo];
+            const conta = numerico(valor) && numerico(total) ? reais(valor) + ' ÷ ' + reais(total) : semMedicao;
+            return [nome,conta,percentual(participacao?.[campo])];
+        }),'Total temático da rodada: ' + reais(total) + '. Cada campo PC_SAI_* usa a soma das cinco classes do próprio cliente.')];
+}
+
+function tabelasTemas() {
+    const temas = [
+        [1,'Categorização dos Gastos'],[2,'Gestão de Orçamento'],[3,'Consumo Planejado'],
+        [4,'Formação de Reserva'],[5,'Uso Consciente do Crédito'],[9,'Empate'],
+    ];
+    return [
+        quadroV3('Resultado com as cinco notas',['Tema ou estado','Clientes','% dos clientes com cinco notas'],
+            temas.map(([codigo,nome]) => {
+                const n = resultadoV3?.distribuicao_temas?.[codigo];
+                return [nome,quantidade(n),proporcao(n,resultadoV3?.pontuacao_completa)];
+            }),'Participantes com cinco notas: ' + quantidade(resultadoV3?.pontuacao_completa) + ' (' +
+                comDenominador(proporcao(resultadoV3?.pontuacao_completa,resultadoV3?.participantes),'dos participantes') + ').'),
+        {...quadroV3('Top 5 de combinações de empate',['Temas na mesma nota máxima','Clientes'],
+            rankingV3(pontosV3?.combinacoes_empate,item => [item.temas_empatados],'Demais combinações',2),'',
+            pontosV3 ? 'Nenhum empate observado.' : undefined),origem:verificacaoDiagnostico},
+    ];
+}
+
+function tabelasPontuacaoIncompleta() {
+    const coberturas = ['Mapa completo','Mapa parcial','Nenhuma transação com mapa','Sem transações elegíveis'];
+    const observadas = pontosV3?.cobertura_x_pontuacao;
+    const grupos = [...new Set([...coberturas,...(observadas ?? []).map(item => item.cobertura)])];
+    const matriz = grupos.map(grupo => {
+        const porStatus = code => observadas ? observadas
+            .filter(item => item.cobertura === grupo && item.status_pontuacao === code)
+            .reduce((soma,item) => soma + Number(item.clientes),0) : null;
+        const completas = porStatus('S');
+        const incompletas = porStatus('N');
+        const total = completas === null ? null : completas + incompletas;
+        return [grupo,quantidade(completas),quantidade(incompletas),proporcao(incompletas,total)];
+    });
+    const causas = (pontosV3?.motivos_participantes_sem_tema ?? []).slice().sort((a,b) =>
+        Number(b.clientes) - Number(a.clientes) ||
+        [a.mapa,a.base_tematica,a.faixa_orcamentaria,a.macroperfil].join('|')
+            .localeCompare([b.mapa,b.base_tematica,b.faixa_orcamentaria,b.macroperfil].join('|'),'pt-BR'));
+    const colunas = ['Cobertura do mapa','Base temática','Faixa orçamentária','Macroperfil','Clientes'];
+    const converterCausa = item => [
+        item.mapa,item.base_tematica,item.faixa_orcamentaria,item.macroperfil,quantidade(item.clientes),
+    ];
+    const mapaCompleto = causas.filter(item => item.mapa === 'Mapa completo').slice(0,3).map(converterCausa);
+    return [
+        quadroV3('Cobertura do mapa × completude entre participantes',
+            ['Cobertura das transações elegíveis','Cinco notas','Notas incompletas','% incompleta no grupo'],matriz,
+            'Participantes com notas incompletas: ' + quantidade(resultadoV3?.pontuacao_incompleta) + ' (' +
+            comDenominador(proporcao(resultadoV3?.pontuacao_incompleta,resultadoV3?.participantes),'dos participantes') +
+            '). Mapa completo exige correspondência em todas as transações elegíveis do cliente. Clientes sem transações elegíveis formam um grupo próprio.'),
+        quadroV3('Top 5 de combinações entre participantes sem tema',colunas,causas.slice(0,5).map(converterCausa),
+            'Cada grupo combina os estados das bases temáticas e orçamentárias com o macroperfil. Os valores são contagens agregadas.',
+            pontosV3 ? 'Nenhuma pontuação incompleta neste recorte.' : undefined),
+        quadroV3('Até três exemplos de mapa completo com pontuação incompleta',colunas,mapaCompleto,
+            'A tabela mostra quais condições de pontuação ocorreram mesmo quando todas as transações elegíveis tinham mapa.',
+            pontosV3 ? 'Nenhum participante observado com mapa completo e pontuação incompleta.' : undefined),
+        quadroV3('Top 5 de combinações de notas ausentes',['Notas ausentes em conjunto','Clientes','% dos participantes com notas incompletas'],
+            ordenarFrequencias(pontosV3?.notas_ausentes).slice(0,5).map(([notas,clientes]) => [
+                notas || 'Combinação ausente no diagnóstico',quantidade(clientes),proporcao(clientes,resultadoV3?.pontuacao_incompleta),
+            ]),'Cada cliente aparece na combinação das notas que ficaram ausentes.',
+            pontosV3 ? 'Nenhuma combinação de notas ausentes observada.' : undefined),
+    ];
+}
+
+function tabelaLimiarCategorizacao() {
+    return [quadroV3('Limiar de categorização na rodada',['Proporção de saídas indeterminadas','Participantes'],[
+        ['Exatamente 75%',quantidade(resultadoV3?.participantes_no_limiar_categorizacao)],
+        ['Acima de 75%',quantidade(resultadoV3?.participantes_acima_do_limiar_categorizacao)],
+    ],'A nota de categorização recebe 99 quando a proporção ultrapassa 75%.')];
+}
+
+function tabelasPublicacao() {
+    const linhas = [
+        ['Conferência da publicação',situacaoBR(publicacaoV3?.conferencia)],
+        ['Igualdade dos 48 campos e da multiplicidade',situacaoBR(publicacaoV3?.comparacao_candidato)],
+        ['Evidências da apresentação',situacaoBR(conciliacoesV3?.status_evidencias)],
+        ['MCIs distintos na rodada conferida',quantidade(resultadoV3?.mcis_distintos)],
+        ['Duplicidades além da primeira ocorrência',quantidade(resultadoV3?.linhas_com_divergencia_por_checagem?.linhas_repetidas_alem_da_primeira)],
+        ['Arquivos novos',quantidade(publicacaoV3?.arquivos_novos)],
+        ['Volume dos arquivos novos',mebibytes(publicacaoV3?.bytes_novos)],
+    ];
+    const staging = etapasV3.find(etapa => etapa.etapa === 'Staging e validação final');
+    const tempos = [
+        ['Materialização do candidato',staging?.materializacao_s],
+        ['Validação do candidato em Parquet',staging?.validacao_parquet_s],
+        ['Publicação',etapasV3.find(etapa => etapa.etapa === 'Publicação')?.segundos],
+        ['Auditoria após a publicação',publicacaoV3?.segundos_auditoria],
+    ];
+    return [
+        quadroV3('Publicação e igualdade do resultado',['Verificação','Resultado'],linhas,
+            publicacaoV3?.escopo ? 'Escopo da auditoria. ' + publicacaoV3.escopo + '.' :
+                'A auditoria usa os arquivos novos da rodada quando é possível isolá-los.'),
+        quadroV3('Tempos do staging e da publicação',['Etapa','Duração'],tempos.map(([nome,valor]) => [nome,segundos(valor)]),
+            'A duração da auditoria após a publicação tem medição própria.'),
+    ];
+}
+
+const evidenciasPorRegra = {
+    'regra-1-0': [tabelaPublicoBase,verificacaoPublicacao],
+    'regra-1-1': [tabelaUltimaInclusao,verificacaoPublicacao],
+    'regra-1-3': [tabelaAgro,verificacaoPublicacao],
+    'regra-1-2': [() => tabelaCriterio('Pessoa física'),verificacaoDiagnostico],
+    'regra-2-1': [() => tabelaCriterio('Conta BB única'),verificacaoDiagnostico],
+    'regra-2-4': [() => tabelaCriterio('Macroperfil válido'),verificacaoDiagnostico],
+    'regra-3-1': [tabelaDiaDoCiclo,verificacaoDiagnostico],
+    'regra-3-2': [tabelasCiclos,verificacaoDiagnostico],
+    'regra-3-3': [tabelaMesDoCiclo,verificacaoDiagnostico],
+    'regra-3-4': [tabelaFunil,verificacaoDiagnostico],
+    'regra-4-2': [tabelaMovimentosBRL,verificacaoExecucao],
+    'regra-4-3': [tabelaOndas,verificacaoExecucao],
+    'regra-4-5': [tabelaPixProprio,verificacaoPublicacao],
+    'regra-4-6': [tabelaContadores,verificacaoPublicacao],
+    'regra-5-1': [tabelasMapa,verificacaoDiagnostico],
+    'regra-5-2': [tabelaFaixas,verificacaoPublicacao],
+    'regra-5-3': [tabelaComposicao,verificacaoPublicacao],
+    'regra-6-1': [tabelasTemas,verificacaoPublicacao],
+    'regra-6-4': [tabelasPontuacaoIncompleta,verificacaoDiagnostico],
+    'regra-6-2': [tabelaLimiarCategorizacao,verificacaoPublicacao],
+    'regra-6-3': [tabelasPublicacao,verificacaoExecucao],
+};
+
+function renderEvidenciasV3(id) {
+    const evidencia = evidenciasPorRegra[id];
+    if (!evidencia) return [];
+    const [montarQuadros,origem] = evidencia;
+    const data = dataBR(execucaoV3?.dt_exea ?? publicacaoV3?.data);
+    return montarQuadros().map(quadro => {
+        const colunas = quadro.colunas.map(coluna => '<th scope="col">' + esc(coluna) + '</th>').join('');
+        const linhas = quadro.linhas.length ? quadro.linhas.map(linha => '<tr>' + linha.map((celula,indice) =>
+            indice === 0 ? '<th scope="row">' + esc(celula) + '</th>' : '<td>' + esc(celula) + '</td>').join('') +
+            '</tr>').join('') : '<tr><td colspan="' + quadro.colunas.length + '">' + esc(quadro.vazio) + '</td></tr>';
+        const titulo = esc(quadro.titulo);
+        return '<section class="execution-result evidence-v3" aria-label="' + titulo + '">' +
+            '<h3>' + titulo + '</h3><div class="execution-table-card single"><div class="evidence-scroll' +
+            (quadro.colunas.length >= 5 ? ' wide-evidence' : '') + '" tabindex="0" role="region" aria-label="' + titulo +
+            '"><table class="execution-table"><thead><tr>' + colunas + '</tr></thead><tbody>' + linhas +
+            '</tbody></table></div></div>' +
+            (quadro.nota ? '<p class="execution-result-note">' + esc(quadro.nota) + '</p>' : '') +
+            '<p class="execution-result-note">' + esc(quadro.origem ?? origem) +
+            (data === semMedicao ? '' : ' · ' + esc(data)) + '</p></section>';
+    });
+}
+
+function perfilDoCampoV3(campo) {
+    const perfil = perfisV3.get(campo);
+    if (!perfil) return '';
+    return '<p class="field-profile">Nulos na rodada V3: <strong>' + esc(quantidade(perfil.nulos)) +
+        ' (' + esc(percentual(perfil.percentual_nulos)) + ')</strong></p>';
+}
+
+const moveRule = delta => selectRule(ruleOrder[ruleOrder.indexOf(current) + delta]);
+document.title = 'Radar V11 · Regras e evidências';
+const macro=document.querySelector('.macro');stages.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='stage';b.dataset.stage=i;b.innerHTML=`<span class="num">0${i+1}</span><b>${esc(s.name)}</b>`;b.onclick=()=>selectRule(remembered.get(i)??s.rules[0]);macro.appendChild(b);$('mobile-stage').add(new Option(`${i+1} · ${s.name}`,i))});$('mobile-stage').onchange=e=>{let i=+e.target.value;selectRule(remembered.get(i)??stages[i].rules[0])};$('mobile-rule').onchange=e=>selectRule(+e.target.value);
+function selectRule(i){if(!rules[i])return;current=i;full=false;page=0;schemaPage=0;closeField();remembered.set(rules[i].stage,i);render()}
+function cumulative(f){return !f.from||ruleOrder.findIndex(i=>rules[i].id===f.from)<=ruleOrder.indexOf(current)}
+function render(){let r=rules[current],s=stages[r.stage],position=ruleOrder.indexOf(current);document.querySelectorAll('.stage').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.stage===r.stage)));$('side-caption').textContent=`${s.rules.length} ${s.rules.length===1?'regra':'regras'} da etapa`; $('rule-list').innerHTML=s.rules.map(i=>`<button class="rule" type="button" data-index="${i}" aria-pressed="${i===current}"><span class="round-dot" style="${color(rules[i].round)}"></span>${esc(rules[i].name)}</button>`).join('');$('rule-list').querySelectorAll('button').forEach(b=>b.onclick=()=>selectRule(+b.dataset.index));$('mobile-stage').value=r.stage;$('mobile-rule').innerHTML=s.rules.map(i=>`<option value="${i}">${esc(rules[i].name)}</option>`).join('');$('mobile-rule').value=current;$('position').textContent=`${position+1} / ${ruleOrder.length}`;$('previous').disabled=position===0;$('next').disabled=position===ruleOrder.length-1;renderSchema(true);renderContent()}
+function blocksFor(){
+ const r=rules[current];
+ const heading=`<h2 class="headline">${esc(r.title)}</h2>`;
+ const evidence=renderEvidenciasV3(r.id);
+ const tmp=document.createElement('div');tmp.innerHTML=r.body;
+ // Reuse the visual explanation where it adds meaning, not where it merely repeats the technical row.
+ if(['regra-1-2','regra-4-1'].includes(r.id))tmp.querySelectorAll('.formula,.criteria').forEach(n=>n.remove());
+ // Compact source/conditions/fields, with the source listed only once.
+ let rows=r.tech.map(([k,v])=>[k,v]);
+ if(r.id==='regra-1-1')rows=rows.filter(([k])=>k!=='Cálculo'); // MAX is already the central formula.
+ if(r.id==='regra-4-5')rows=rows.filter(([k])=>!['Critérios de correspondência','Ordem de busca'].includes(k)); // already in the lead and diagram
+ if(r.id==='regra-5-3')rows=rows.filter(([k])=>k!=='Base alternativa no painel'); // already explained immediately above
+ const source=r.source&&!rows.some(([k])=>k==='Fonte')?r.source:'';
+ if(source)rows.unshift(['Origem',esc(source)]);
+ if(r.stage===1&&r.id!=='regra-3-1')rows.push(['Elegibilidade em lote','<code>\'false\'</code> indica regra avaliada e não atendida. A regra não avaliada fica <code>NULL</code>. Uma falha operacional não é uma reprovação.']);
+ // On very narrow screens, paginate only when required; keep the technical heading with its first entry.
+ const rowHtml=([k,v])=>`<div class="integrated-tech-row ${v.length>135?'wide':''}"><span class="key">${esc(k)}</span><div>${v}</div></div>`;
+ const techHeading='<h3 class="integrated-tech-heading">Dados técnicos</h3>';
+ const tech=`<section class="integrated-tech">${techHeading}<div class="integrated-tech-grid">${rows.map(rowHtml).join('')}</div></section>`;
+ const body=[...tmp.children].map(n=>n.outerHTML);
+ return {heading,body,evidence,tech,rows,rowHtml,techHeading};
+}
+function renderContent(){
+ const v=$('viewport'),controls=$('page-controls');v.classList.remove('overflow-page','compact-content');controls.innerHTML='';
+ const {heading,body,evidence,tech,rows,rowHtml,techHeading}=blocksFor();
+ const el=document.createElement('div');el.className='page integrated-page';v.replaceChildren(el);
+ const [explanation,...details]=body;
+ const [firstEvidence,...remainingEvidence]=evidence;
+ const mainBlocks=rules[current].id==='regra-6-2' ? [...body,...evidence] :
+   [explanation,firstEvidence,...details,...remainingEvidence].filter(Boolean);
+ const all=[heading,...mainBlocks,tech];
+ el.innerHTML=all.join('');
+ if(el.scrollHeight>v.clientHeight+1){v.classList.add('compact-content');}
+ if(el.scrollHeight<=v.clientHeight+1){pages=[all];page=0;return;}
+ // Only dense rules or narrow viewports need continuation. No page-level scrolling.
+ function split(limit){
+   pages=[];let batch=[];
+   function push(block,repeatHeading=false){
+     el.innerHTML=[...batch,block].join('');
+     const onlyHeading=batch.length===1&&batch[0]===heading;
+     if(el.scrollHeight>limit&&batch.length&&!onlyHeading){pages.push(batch);batch=repeatHeading?[heading,block]:[block]}
+     else batch.push(block);
+   }
+   // Keep title with the first short explanation if possible.
+   push(heading);
+   for(const block of mainBlocks)push(block,evidence.includes(block));
+   // Prefer the full technical section; if it cannot fit an empty page, split into rows.
+   el.innerHTML=tech;
+   if(el.scrollHeight<=limit)push(tech);
+   else {
+     for(let i=0;i<rows.length;i++){
+       push(`<section class="integrated-tech tech-fragment">${i===0?techHeading:''}<div class="integrated-tech-grid">${rowHtml(rows[i])}</div></section>`);
+     }
+   }
+   if(batch.length)pages.push(batch);
+ }
+ controls.innerHTML='<button disabled>←</button><span>Parte 1 de 1</span><button disabled>→</button>';
+ split(v.clientHeight);page=Math.max(0,Math.min(page,pages.length-1));el.innerHTML=pages[page].join('');
+ if(pages.length>1){controls.innerHTML=`<button type="button" id="page-prev" ${page===0?'disabled':''} aria-label="Parte anterior">←</button><span>Parte ${page+1} de ${pages.length}</span><button type="button" id="page-next" ${page===pages.length-1?'disabled':''} aria-label="Próxima parte">→</button>`;$('page-prev').onclick=()=>{page--;renderContent()};$('page-next').onclick=()=>{page++;renderContent()};}else controls.innerHTML='';
+ if(el.scrollHeight>v.clientHeight+1)v.classList.add('overflow-page');
+}
+$('schema-scope').onclick=()=>{full=!full;schemaPage=0;closeField();renderSchema(true)};$('previous').onclick=()=>moveRule(-1);$('next').onclick=()=>moveRule(1);document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select,button')||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'){e.preventDefault();moveRule(1)}if(e.key==='ArrowLeft'){e.preventDefault();moveRule(-1)}});
+function closeField(){$('field-detail').hidden=true;$('field-detail').replaceChildren()}
+function showField(index){const f=fields[index];const detail=$('field-detail');detail.innerHTML=`<div class="detail-top"><small>Detalhe do atributo</small><button type="button" id="detail-back">← Voltar</button></div><h3><code>${esc(f.name)}</code></h3><p>${esc(f.desc)}</p><small>Tipo: ${esc(f.type)} · Origem: ${esc(f.source)}</small>${perfilDoCampoV3(f.name)}${f.from===rules[current].id?'<p class="field-new">Adicionado nesta regra</p>':''}`;detail.hidden=false;$('detail-back').onclick=()=>{closeField();$('schema-list').querySelector('[data-field="'+index+'"]')?.focus()};$('detail-back').focus()}
+function fieldHTML(f){let index=fields.indexOf(f),newly=f.from===rules[current].id;return `<button type="button" class="schema-item ${newly?'is-new':''} ${!cumulative(f)?'future':''}" data-field="${index}" style="${color(f.round)}" title="${esc(f.source)}"><span class="schema-stripe" aria-hidden="true"></span><span><code>${esc(f.name)}</code><span class="desc">${esc(f.type)}${newly?'<span class="new-label">+ Novo</span>':''}${!cumulative(f)?' · Em outra etapa':''}</span></span></button>`}
+function renderSchema(preferNew=false){let n=fields.filter(cumulative).length;$('field-count').textContent=`${n} de ${fields.length} atributos`;$('meter').style.width=100*n/fields.length+'%';$('schema-scope').textContent=full?'Ver acumulados':'Ver todos';$('schema-scope').setAttribute('aria-pressed',String(full));
+const list=$('schema-list'),pager=$('schema-pager'),fs=fields.filter(f=>full||cumulative(f));
+function split(){let limit=list.clientHeight;schemaPages=[];let batch=[];for(const f of fs){list.innerHTML=[...batch,f].map(fieldHTML).join('');if(list.scrollHeight>limit+1&&batch.length){schemaPages.push(batch);batch=[f]}else batch.push(f)}if(batch.length)schemaPages.push(batch)}
+pager.hidden=true;split();if(schemaPages.length>1){pager.hidden=false;pager.innerHTML='<button disabled>←</button><span>1 / 1</span><button disabled>→</button>';split()}
+if(preferNew){let index=schemaPages.findIndex(batch=>batch.some(f=>f.from===rules[current].id));schemaPage=index>=0?index:Math.min(schemaPage,schemaPages.length-1)}schemaPage=Math.max(0,Math.min(schemaPage,schemaPages.length-1));
+list.innerHTML=(schemaPages[schemaPage]||[]).map(fieldHTML).join('');list.querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>showField(+b.dataset.field));pager.hidden=schemaPages.length<=1;if(!pager.hidden){pager.innerHTML=`<button type="button" id="schema-prev" aria-label="Atributos anteriores" ${schemaPage===0?'disabled':''}>←</button><span>${schemaPage+1} / ${schemaPages.length}</span><button type="button" id="schema-next" aria-label="Próximos atributos" ${schemaPage===schemaPages.length-1?'disabled':''}>→</button>`;$('schema-prev').onclick=()=>{schemaPage--;closeField();renderSchema()};$('schema-next').onclick=()=>{schemaPage++;closeField();renderSchema()}}
+}
+let timer;addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{closeField();renderSchema(true);renderContent()},80)});render();
+</script></body></html>
