@@ -1,0 +1,37 @@
+
+
+NO CARD TUDO QUE PRECISA PARA MIGRAR PARA O A2A
+
+modelar, migrar, atualizar cod, gaia, prod
+
+-.
+
+
+
+analyticslabb_t2i0719_etlinsightsminhasfinanas
+ 
+ 
+ 
+Como fo feito em Dezembro de 2025 usamos um código em produção feito pelo atreyo e refatoramos para subir em produção o publico de CDC e Open Finance
+ 
+Esse código hoje precisaria de manunteçao e ele só usa os dois públicos
+ 
+ 
+Para subir em produção no oracle deve pedir um replicação direto do oracle em produção (tabela do simionato - tabela ...)
+precisa verificar como preencher
+ 
+ 
+outra forma se fizer a migração
+ 
+1 - gaia elt e migração
+2 - cadastrar manualmente no dbeaber o produto e publico
+3 - gerar a campanha pelo front-end em produção
+4 - aguardar a rotina de vinculação do analytics rodar
+ 
+	analyticslabb_t2i2016_mf_etl_vinculacao_meus_insights (suspender)
+ 
+aprovar om gaia novo
+2026005703
+ETL	[MF - A2A] VINCULAÇÃO MEUS INSIGHTS
+
+-. verififca com hebert a questão do BOTAO ACIONAMENTO é automatico
